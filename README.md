@@ -15,8 +15,8 @@ A fast, zero-dependency, AdSense-ready EMI Calculator website built with plain H
 
 ## Remaining Configuration & Placeholders
 
-1. **Production Domain (`https://rupeecalc.in`)**
-   - Canonical URLs, Open Graph `og:url` tags, JSON-LD URLs, `sitemap.xml` (all 15 `<loc>` entries), and `robots.txt` (`Sitemap:` URL) are configured for `https://rupeecalc.in`.
+1. **Production Domain (`https://deeepak99.github.io/emi-calculator`)**
+   - Canonical URLs, Open Graph `og:url` tags, JSON-LD URLs, `sitemap.xml` (all 15 `<loc>` entries), and `robots.txt` (`Sitemap:` URL) are configured for `https://deeepak99.github.io/emi-calculator`.
 2. **Web3Forms Access Key (`YOUR_WEB3FORMS_ACCESS_KEY`)**
    - Get a free access key at [web3forms.com](https://web3forms.com/) and replace `YOUR_WEB3FORMS_ACCESS_KEY` inside `<input type="hidden" name="access_key" ...>` in `contact.html`.
 3. **Contact Email (`dk2851065@gmail.com`)**
@@ -36,7 +36,7 @@ A fast, zero-dependency, AdSense-ready EMI Calculator website built with plain H
 2. Open **Settings → Pages** in your GitHub repository.
 3. Under **Build and deployment → Source**, choose **Deploy from a branch**.
 4. Select **`main`** and **`/ (root)`**, then click **Save**.
-5. Wait 1–2 minutes for deployment and verify `https://rupeecalc.in` resolves cleanly via your custom domain DNS.
+5. Wait 1–2 minutes for deployment and verify `https://deeepak99.github.io/emi-calculator/` resolves cleanly.
 
 ### Deploying to Netlify (Alternative)
 Drag and drop this folder into [Netlify Drop](https://app.netlify.com/drop) or connect your GitHub repository with an empty build command and publish directory `.`.
