@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch (e) {}
+  </script>
+  <title>EMI Calculator India — Calculate Monthly Loan EMI, Interest &amp; Schedule | RupeeEMI</title>
+  <meta name="description" content="Free online EMI Calculator for India. Instantly calculate monthly loan EMI, total interest payable, principal vs interest chart, prepayment savings, and year-wise amortization schedule in ₹.">
+  <link rel="canonical" href="https://yourdomain.com/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RupeeEMI">
+  <meta property="og:title" content="EMI Calculator India — Monthly Loan EMI &amp; Amortization Schedule">
+  <meta property="og:description" content="Calculate monthly EMI in Indian Rupees (₹) for Home, Car, and Personal loans with donut chart, prepayment savings, and CSV schedule export.">
+  <meta property="og:url" content="https://yourdomain.com/">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "RupeeEMI Loan EMI Calculator",
+    "url": "https://yourdomain.com/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires JavaScript",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "description": "Free Indian loan EMI calculator with interactive sliders, SVG principal vs interest breakdown, prepayment savings estimator, and downloadable amortization schedule."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What is EMI and what components make up every monthly instalment?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "EMI stands for Equated Monthly Instalment—a fixed monthly payment made to a bank or NBFC until a loan is fully repaid. Each EMI contains two components: interest calculated on the outstanding principal balance and a principal repayment portion that lowers what you owe."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How does the reducing-balance EMI formula work in India?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Indian lenders calculate reducing-balance EMIs with EMI = [P × r × (1 + r)^n] / [(1 + r)^n - 1], where P is principal, r is the monthly interest rate (annual rate ÷ 12 ÷ 100), and n is tenure in months."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How is a 0% no-cost EMI calculated?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When the annual interest rate is 0%, zero compounding interest accrues and the monthly instalment simplifies to Loan Amount divided by total months (P / n). Always check whether a merchant discount was removed or a processing fee with GST applies."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why is total interest higher than the loan principal on a 20-year loan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Because interest accrues monthly on the unpaid balance, long tenures like 20 or 30 years allow compounding to work across 240 to 360 cycles. Keeping tenure shorter or adding monthly prepayments dramatically cuts total interest."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are calculator results identical to my bank's repayment schedule?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Results reflect standard mathematical reducing-balance schedules, but actual bank EMIs may vary slightly due to disbursement date, broken-period interest, processing fees, rounding conventions, or floating rate resets."
+        }
+      }
+    ]
+  }
+  </script>
+  <script defer src="js/calculator.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <svg class="site-logo-mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#0f766e"></rect>
+          <path d="M21 17h22v5H32.5c2.7 1.3 4.6 3.6 5.2 6.5H43v4.5h-5.2c-.8 5.2-4.8 8.7-10.7 9.4L39.5 50h-7.2L20.5 41.2V37h5.2c4.4 0 7-1.6 7.7-4.5H21V28h12.1c-.9-2.7-3.4-4.2-7.5-4.2H21V17z" fill="#ffffff"></path>
+        </svg>
+        <span>RupeeEMI</span>
+      </a>
+
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="home-loan-emi-calculator.html">Home Loan</a></li>
+            <li><a href="car-loan-emi-calculator.html">Car Loan</a></li>
+            <li><a href="personal-loan-emi-calculator.html">Personal Loan</a></li>
+            <li><a href="guides/index.html">Guides</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="theme-toggle" type="button" aria-label="Toggle color theme">
+          <span class="state-to-dark">
+            <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+            </svg>
+            <span class="theme-toggle-text">Dark</span>
+          </span>
+          <span class="state-to-light">
+            <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <span class="theme-toggle-text">Light</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <span class="page-eyebrow">India Loan Planner</span>
+      <h1>EMI Calculator for Loans in India</h1>
+      <p class="page-lead">
+        Plan your monthly budget in seconds. Adjust loan amount, interest rate, tenure, and extra monthly prepayment to see your exact EMI, total interest, and full amortization schedule.
+      </p>
+      <div class="loan-tabs" role="navigation" aria-label="Loan calculators">
+        <a class="loan-tab" href="index.html" aria-current="page">General EMI</a>
+        <a class="loan-tab" href="home-loan-emi-calculator.html">Home Loan</a>
+        <a class="loan-tab" href="car-loan-emi-calculator.html">Car Loan</a>
+        <a class="loan-tab" href="personal-loan-emi-calculator.html">Personal Loan</a>
+      </div>
+    </section>
+
+    <section
+      id="emi-calculator"
+      class="calculator-grid"
+      aria-label="EMI Calculator"
+      data-default-amount="1000000"
+      data-default-rate="8.5"
+      data-default-tenure="20"
+      data-default-unit="years"
+      data-max-years="30"
+    >
+      <div class="card calc-form-card">
+        <form id="emi-form" class="calc-form" novalidate>
+          <div class="input-group">
+            <div class="input-header">
+              <label for="loan-amount">Loan Amount</label>
+              <div class="input-affix">
+                <span class="affix-symbol" aria-hidden="true">₹</span>
+                <input
+                  id="loan-amount"
+                  name="loanAmount"
+                  class="num-input"
+                  type="number"
+                  inputmode="numeric"
+                  min="1000"
+                  max="1000000000"
+                  step="1000"
+                  value="1000000"
+                  aria-describedby="loan-amount-hint loan-amount-error"
+                  required
+                >
+              </div>
+            </div>
+            <input
+              id="loan-amount-slider"
+              class="calc-slider"
+              type="range"
+              min="50000"
+              max="20000000"
+              step="10000"
+              value="1000000"
+              aria-label="Loan amount slider"
+            >
+            <div class="range-bounds" aria-hidden="true">
+              <span>₹50,000</span>
+              <span>₹2,00,00,000</span>
+            </div>
+            <span id="loan-amount-hint" class="field-hint">Type any amount from ₹1,000 upward or drag the slider.</span>
+            <span id="loan-amount-error" class="field-error" role="alert" hidden></span>
+          </div>
+
+          <div class="input-group">
+            <div class="input-header">
+              <label for="interest-rate">Annual Interest Rate</label>
+              <div class="input-affix">
+                <input
+                  id="interest-rate"
+                  name="interestRate"
+                  class="num-input num-input--sm"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  max="50"
+                  step="0.05"
+                  value="8.5"
+                  aria-describedby="interest-rate-error"
+                  required
+                >
+                <span class="affix-symbol" aria-hidden="true">% p.a.</span>
+              </div>
+            </div>
+            <input
+              id="interest-rate-slider"
+              class="calc-slider"
+              type="range"
+              min="0"
+              max="25"
+              step="0.1"
+              value="8.5"
+              aria-label="Annual interest rate slider"
+            >
+            <div class="range-bounds" aria-hidden="true">
+              <span>0%</span>
+              <span>25%</span>
+            </div>
+            <span id="interest-rate-error" class="field-error" role="alert" hidden></span>
+          </div>
+
+          <div class="input-group">
+            <div class="input-header">
+              <label for="loan-tenure">Loan Tenure</label>
+              <div class="input-control-row">
+                <div class="input-affix">
+                  <input
+                    id="loan-tenure"
+                    name="loanTenure"
+                    class="num-input num-input--sm"
+                    type="number"
+                    inputmode="decimal"
+                    min="1"
+                    max="600"
+                    step="any"
+                    value="20"
+                    aria-describedby="loan-tenure-error"
+                    required
+                  >
+                </div>
+                <div class="unit-toggle" role="group" aria-label="Tenure unit">
+                  <button type="button" class="unit-btn" data-tenure-unit="years" aria-pressed="true">Years</button>
+                  <button type="button" class="unit-btn" data-tenure-unit="months" aria-pressed="false">Months</button>
+                </div>
+              </div>
+            </div>
+            <input
+              id="loan-tenure-slider"
+              class="calc-slider"
+              type="range"
+              min="1"
+              max="30"
+              step="1"
+              value="20"
+              aria-label="Loan tenure slider"
+            >
+            <div class="range-bounds" aria-hidden="true">
+              <span id="tenure-min-label">1 yr</span>
+              <span id="tenure-max-label">30 yrs</span>
+            </div>
+            <span id="loan-tenure-error" class="field-error" role="alert" hidden></span>
+          </div>
+
+          <div class="input-group">
+            <div class="input-header">
+              <label for="prepayment-amount">Extra Monthly Prepayment (Optional)</label>
+              <div class="input-affix">
+                <span class="affix-symbol" aria-hidden="true">₹</span>
+                <input
+                  id="prepayment-amount"
+                  name="prepaymentAmount"
+                  class="num-input"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  max="10000000"
+                  step="500"
+                  value="0"
+                  aria-describedby="prepayment-hint prepayment-error"
+                >
+              </div>
+            </div>
+            <input
+              id="prepayment-slider"
+              class="calc-slider"
+              type="range"
+              min="0"
+              max="100000"
+              step="500"
+              value="0"
+              aria-label="Extra monthly prepayment slider"
+            >
+            <div class="range-bounds" aria-hidden="true">
+              <span>₹0</span>
+              <span>₹1,00,000/mo</span>
+            </div>
+            <span id="prepayment-hint" class="field-hint">Add extra monthly payment toward principal to estimate interest and time saved.</span>
+            <span id="prepayment-error" class="field-error" role="alert" hidden></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Calculate EMI</button>
+            <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card results-card" aria-label="EMI calculation results">
+        <div class="emi-highlight">
+          <div class="emi-label">Monthly EMI</div>
+          <div id="result-emi" class="emi-value">₹8,678</div>
+          <div id="result-emi-subtext" class="emi-subtext">Payable for 240 months</div>
+        </div>
+
+        <div id="prepay-banner" class="prepay-banner" hidden>
+          Prepayment impact: You save <strong id="prepay-interest-saved">₹0</strong> in interest and finish <strong id="prepay-months-saved">0 months</strong> early.
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-label">Principal Amount</div>
+            <div id="result-principal" class="metric-value">₹10,00,000</div>
+            <div id="result-principal-pct" class="metric-share">48.0% of total</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Total Interest Payable</div>
+            <div id="result-interest" class="metric-value">₹10,82,776</div>
+            <div id="result-interest-pct" class="metric-share">52.0% of total</div>
+          </div>
+          <div class="metric-box metric-box--full">
+            <div class="metric-label">Total Payment (Principal + Interest)</div>
+            <div id="result-total" class="metric-value">₹20,82,776</div>
+          </div>
+        </div>
+
+        <div class="chart-section">
+          <div class="donut-wrap">
+            <svg class="donut-svg" viewBox="0 0 160 160" role="img" aria-labelledby="donut-title">
+              <title id="donut-title">Donut chart comparing principal amount and total interest payable</title>
+              <circle class="donut-track" cx="80" cy="80" r="58"></circle>
+              <circle id="donut-principal-arc" class="donut-principal" cx="80" cy="80" r="58" stroke-dasharray="175 364.42"></circle>
+            </svg>
+            <div class="donut-center">
+              <span class="donut-center-label">Total Outflow</span>
+              <span id="donut-center-val" class="donut-center-val">₹20,82,776</span>
+            </div>
+          </div>
+
+          <ul class="chart-legend">
+            <li class="legend-item">
+              <span class="legend-swatch legend-swatch--principal" aria-hidden="true"></span>
+              <span>Principal: <strong id="legend-principal">48.0%</strong></span>
+            </li>
+            <li class="legend-item">
+              <span class="legend-swatch legend-swatch--interest" aria-hidden="true"></span>
+              <span>Interest: <strong id="legend-interest">52.0%</strong></span>
+            </li>
+          </ul>
+        </div>
+
+        <p id="calc-live-status" class="visually-hidden" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <aside class="ad-slot ad-slot--banner" aria-label="Advertisement">
+      <span class="ad-slot-label">Advertisement</span>
+      <span>AdSense Responsive Banner Placeholder (min-height: 100px)</span>
+    </aside>
+
+    <section class="schedule-section" aria-labelledby="schedule-heading">
+      <div class="schedule-header">
+        <h2 id="schedule-heading">Loan Amortization Schedule</h2>
+        <div class="schedule-tools">
+          <button type="button" id="expand-all-btn" class="btn btn-secondary" aria-expanded="false">Expand all years</button>
+          <button type="button" id="print-btn" class="btn btn-secondary">Print schedule</button>
+          <button type="button" id="csv-btn" class="btn btn-secondary">Download CSV</button>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="schedule-caption" class="table-wrapper">
+        <table class="schedule-table">
+          <caption id="schedule-caption">Year-wise and month-wise loan amortization schedule</caption>
+          <thead>
+            <tr>
+              <th scope="col">Year / Month</th>
+              <th scope="col">Opening Balance</th>
+              <th scope="col">Principal Paid</th>
+              <th scope="col">Interest Paid</th>
+              <th scope="col">Closing Balance</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="deferred-content">
+      <article class="card article-card">
+        <div class="prose">
+          <h2>How Loan EMI Works in India: Complete Mathematical &amp; Practical Guide</h2>
+          <p>
+            An <strong>Equated Monthly Instalment (EMI)</strong> is the fixed monthly amount you pay a bank, housing finance company, or Non-Banking Financial Company (NBFC) to gradually pay off a loan. Instead of settling a large purchase in one lump sum, an EMI turns your borrowing into predictable monthly cash outflows over a set repayment window—anywhere from 6 months for consumer durables to 30 years for residential property.
+          </p>
+          <p>
+            Although the monthly EMI stays constant throughout a fixed-rate loan (or between interest resets on a floating-rate loan), the internal split inside each payment changes every single month. Every EMI covers two distinct obligations: first, the interest accrued on the unpaid principal for that 30-day cycle; and second, whatever remains of the EMI goes toward shrinking the principal balance itself. Understanding how those two pieces interact helps you choose the right tenure, evaluate bank offers accurately, and avoid paying unnecessary lakhs in interest.
+          </p>
+
+          <h3>The Standard Reducing-Balance EMI Formula</h3>
+          <p>
+            Scheduled banks in India compute EMIs using the <strong>reducing-balance</strong> compounding formula. Because interest is charged strictly on your remaining unpaid principal—not on the full original loan—your interest cost shrinks month after month:
+          </p>
+          <div class="formula-box">
+            EMI = [P &times; r &times; (1 + r)<sup>n</sup>] / [(1 + r)<sup>n</sup> &minus; 1]
+          </div>
+          <ul>
+            <li><strong>P (Principal):</strong> The net sanctioned loan amount you borrow in Indian Rupees (₹), excluding your upfront down payment.</li>
+            <li><strong>r (Monthly Interest Rate):</strong> Your quoted annual percentage rate divided by 12 months and 100. For example, an 8.5% annual rate equals <code>8.5 / 12 / 100 = 0.00708333</code> per month.</li>
+            <li><strong>n (Tenure in Months):</strong> Total number of monthly instalments. A 20-year loan has <code>20 &times; 12 = 240</code> monthly instalments.</li>
+          </ul>
+          <p>
+            <strong>Special Case — 0% Interest Schemes:</strong> When a merchant or lender offers a genuine 0% interest EMI (meaning <code>r = 0</code>), no compounding occurs and the denominator becomes zero if plugged directly into the standard formula. Instead, the EMI simplifies to straight division: <code>EMI = P / n</code>. For instance, ₹1,00,000 split across 12 months at 0% equals <strong>₹8,333</strong> per month with zero total interest.
+          </p>
+
+          <h3>Step-by-Step Worked Numerical Example</h3>
+          <p>
+            Let us walk through a concrete calculation manually so you can see how the formula produces the numbers displayed above:
+          </p>
+          <p>
+            Suppose you borrow <strong>₹10,00,000</strong> (₹10 lakh) at an annual interest rate of <strong>8.5% p.a.</strong> for a tenure of <strong>20 years</strong>.
+          </p>
+          <ol>
+            <li><strong>Convert inputs to monthly units:</strong> <code>P = 10,00,000</code>, <code>r = 8.5 / (12 &times; 100) = 0.00708333</code>, and <code>n = 20 &times; 12 = 240</code>.</li>
+            <li><strong>Compute the compounding factor <code>(1 + r)^n</code>:</strong> <code>(1.00708333)^240 &approx; 5.44124</code>.</li>
+            <li><strong>Compute the numerator:</strong> <code>10,00,000 &times; 0.00708333 &times; 5.44124 &approx; 38,542.12</code>.</li>
+            <li><strong>Compute the denominator:</strong> <code>5.44124 &minus; 1 = 4.44124</code>.</li>
+            <li><strong>Divide numerator by denominator:</strong> <code>38,542.12 / 4.44124 = ₹8,678.23</code> (displayed as <strong>₹8,678</strong> per month).</li>
+          </ol>
+          <p>
+            Across 240 months, your total cash outflow reaches <strong>₹20,82,776</strong>, consisting of ₹10,00,000 principal (48.0%) and <strong>₹10,82,776</strong> total interest (52.0%). Notice that in a 20-year loan at 8.5%, interest actually exceeds the borrowed principal!
+          </p>
+
+          <h3>How Principal vs. Interest Amortization Shifts Over Time</h3>
+          <p>
+            Looking closely at the amortization schedule generated for that ₹10,00,000 loan reveals why early years feel slow and late years accelerate rapidly:
+          </p>
+          <div class="info-table-wrap">
+            <table class="info-table">
+              <thead>
+                <tr>
+                  <th scope="col">Loan Milestone</th>
+                  <th scope="col">Annual Principal Paid</th>
+                  <th scope="col">Annual Interest Paid</th>
+                  <th scope="col">Year-End Balance</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Year 1 (Months 1–12)</td>
+                  <td>₹19,902</td>
+                  <td>₹84,236</td>
+                  <td>₹9,80,098</td>
+                </tr>
+                <tr>
+                  <td>Year 10 (Months 109–120)</td>
+                  <td>₹42,655</td>
+                  <td>₹61,484</td>
+                  <td>₹6,99,938</td>
+                </tr>
+                <tr>
+                  <td>Year 20 (Months 229–240)</td>
+                  <td>₹99,498</td>
+                  <td>₹4,640</td>
+                  <td>₹0</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            During Year 1, roughly <strong>81% of your payments</strong> go solely toward interest while only ₹19,902 chips away at the principal. By Year 10, principal repayment more than doubles to ₹42,655. In Year 20, nearly 96% of every rupee paid goes toward closing out the loan. This front-loaded interest curve is why even small prepayments made in Years 1–5 save dramatically more money than prepayments made in Year 15. Read our detailed breakdown in <a href="guides/loan-amortization-schedule-explained.html">Loan Amortization Schedule Explained</a>.
+          </p>
+
+          <!-- Ad Placeholder 2: In-Content -->
+          <aside class="ad-slot ad-slot--incontent" aria-label="Advertisement">
+            <span class="ad-slot-label">Advertisement</span>
+            <span>AdSense In-Content Display Placeholder (min-height: 250px)</span>
+          </aside>
+
+          <h3>Comparing Typical Indian Loan Types</h3>
+          <p>
+            Rates and tenures vary sharply depending on whether a loan is backed by collateral (secured) or granted purely on income and credit history (unsecured). All ranges below are <strong>approximate; check with your bank</strong> for current rate sheets:
+          </p>
+          <div class="info-table-wrap">
+            <table class="info-table">
+              <thead>
+                <tr>
+                  <th scope="col">Loan Category</th>
+                  <th scope="col">Typical Rate (Approx.)</th>
+                  <th scope="col">Typical Tenure</th>
+                  <th scope="col">Dedicated Tool</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Home Loan (Secured)</td>
+                  <td>8.35% – 9.75% p.a.</td>
+                  <td>5 to 30 years</td>
+                  <td><a href="home-loan-emi-calculator.html">Home Loan Calculator</a></td>
+                </tr>
+                <tr>
+                  <td>Car Loan (Secured)</td>
+                  <td>8.75% – 11.50% p.a.</td>
+                  <td>1 to 7 years</td>
+                  <td><a href="car-loan-emi-calculator.html">Car Loan Calculator</a></td>
+                </tr>
+                <tr>
+                  <td>Personal Loan (Unsecured)</td>
+                  <td>10.50% – 18.00% p.a.</td>
+                  <td>1 to 5 years</td>
+                  <td><a href="personal-loan-emi-calculator.html">Personal Loan Calculator</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Next Steps Before Applying for Any Loan</h3>
+          <p>
+            Before signing a loan sanction letter, double-check three numbers beyond the headline EMI: your <a href="guides/ideal-emi-to-income-ratio.html">ideal EMI-to-income ratio</a> (keep all combined EMIs under 35%–40% of net monthly take-home pay), whether the lender quoted a <a href="guides/reducing-balance-vs-flat-interest-rate.html">reducing-balance or flat interest rate</a>, and what your CIBIL score qualifies you for via our <a href="guides/how-credit-score-impacts-loan-emi.html">credit score EMI guide</a>.
+          </p>
+
+          <section aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Frequently Asked Questions</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>What is EMI and what components make up every monthly instalment?</summary>
+                <div class="faq-answer">
+                  <p>EMI stands for Equated Monthly Instalment—the fixed monthly amount paid to repay a loan over a chosen duration. Each payment combines monthly interest on the unpaid balance plus a principal portion that reduces your remaining debt.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>How does the reducing-balance EMI formula work in India?</summary>
+                <div class="faq-answer">
+                  <p>Indian banks use EMI = [P &times; r &times; (1 + r)^n] / [(1 + r)^n &minus; 1], where P is the loan principal, r is annual interest divided by 12 and 100, and n is tenure in months. Interest is recalculated every month on the lower remaining balance.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>How is a 0% no-cost EMI calculated?</summary>
+                <div class="faq-answer">
+                  <p>At 0% interest, no compounding applies and EMI equals Loan Amount divided by total months (P / n). Always check merchant terms for upfront processing fees, GST on interest components, or foregone cash discounts.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Why is total interest higher than the loan principal on a 20-year loan?</summary>
+                <div class="faq-answer">
+                  <p>Over 240 monthly cycles, compounding interest adds up even at moderate rates like 8.5%. Choosing a shorter tenure or adding a small monthly prepayment in the calculator cuts total interest drastically.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Are calculator results identical to my bank's repayment schedule?</summary>
+                <div class="faq-answer">
+                  <p>They are accurate mathematical estimates, but bank schedules can vary slightly due to disbursement dates, broken-period interest, processing charges, rounding rules, or future repo-linked interest resets.</p>
+                </div>
+              </details>
+            </div>
+          </section>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-heading">RupeeEMI</p>
+        <p>Fast, transparent loan planning tools and financial guides built for Indian borrowers. All calculations run privately in your browser.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Calculators</p>
+        <ul class="footer-links">
+          <li><a href="index.html">EMI Calculator</a></li>
+          <li><a href="home-loan-emi-calculator.html">Home Loan EMI Calculator</a></li>
+          <li><a href="car-loan-emi-calculator.html">Car Loan EMI Calculator</a></li>
+          <li><a href="personal-loan-emi-calculator.html">Personal Loan EMI Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Financial Guides</p>
+        <ul class="footer-links">
+          <li><a href="guides/index.html">All Guides Hub</a></li>
+          <li><a href="guides/how-prepayment-reduces-home-loan-emi.html">Home Loan Prepayment</a></li>
+          <li><a href="guides/reducing-balance-vs-flat-interest-rate.html">Reducing vs Flat Rate</a></li>
+          <li><a href="guides/ideal-emi-to-income-ratio.html">EMI-to-Income Ratio</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Trust &amp; Legal</p>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms &amp; Disclaimer</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">
+      <strong>Financial Disclaimer:</strong> All EMI figures, amortization tables, and guides on RupeeEMI are for educational and informational estimates only and do not constitute financial advice or loan offers. Actual bank EMIs may vary due to processing fees, rounding conventions, or lender policies.
+    </p>
+    <div class="footer-bottom">
+      <span>&copy; 2026 RupeeEMI. All calculations run locally in your browser.</span>
+      <span>Built by <a href="about.html">Deepak kumar</a></span>
+    </div>
+  </footer>
+</body>
+</html>

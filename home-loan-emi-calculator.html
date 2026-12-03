@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch (e) {}
+  </script>
+  <title>Home Loan EMI Calculator India — Housing Loan Interest, Tax &amp; Schedule | RupeeEMI</title>
+  <meta name="description" content="Calculate your Home Loan EMI in India (₹). Compare fixed vs floating rates, understand RBI repo rate impact, Section 80C/24(b) tax deductions, prepayment savings, and amortization schedule.">
+  <link rel="canonical" href="https://yourdomain.com/home-loan-emi-calculator.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RupeeEMI">
+  <meta property="og:title" content="Home Loan EMI Calculator India | RupeeEMI">
+  <meta property="og:description" content="Plan your Indian housing loan with instant EMI, prepayment savings, repo rate sensitivity, tax benefits guide, and CSV schedule download.">
+  <meta property="og:url" content="https://yourdomain.com/home-loan-emi-calculator.html">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "RupeeEMI Home Loan EMI Calculator",
+    "url": "https://yourdomain.com/home-loan-emi-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "description": "Free Home Loan EMI Calculator for Indian borrowers with up to 30-year tenure, prepayment savings estimator, and amortization table."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Should I choose a fixed or floating home loan interest rate in India?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Most Indian borrowers prefer floating-rate home loans linked to the RBI repo rate because they carry lower starting rates (typically 1% to 2% below fixed rates) and incur zero prepayment penalties for individual borrowers under RBI rules."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When RBI changes the repo rate, does my EMI or tenure change?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "When the repo rate rises, banks usually extend your remaining loan tenure first so your monthly EMI stays unchanged, up to maximum age limits. Only if tenure extension hits the cap does the bank increase your monthly EMI."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What tax deductions apply to Indian home loan EMIs under Section 80C and Section 24(b)?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Under the old income tax regime, borrowers can claim up to ₹1,50,000 per year on principal repayment under Section 80C and up to ₹2,00,000 per year on interest paid for a self-occupied home under Section 24(b), subject to statutory conditions."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much interest can partial prepayments save on a ₹50 lakh home loan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On a ₹50,00,000 home loan at 8.6% p.a. for 20 years, adding ₹5,000 extra per month cuts total interest from ₹54,89,953 to ₹40,75,629—saving ₹14,14,324 and closing the loan 53 months early."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are there foreclosure penalties on floating-rate home loans?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Under Reserve Bank of India regulations, banks and housing finance companies cannot charge prepayment or foreclosure penalties on floating-rate home loans sanctioned to individual borrowers for non-business purposes."
+        }
+      }
+    ]
+  }
+  </script>
+  <script defer src="js/calculator.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <svg class="site-logo-mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#0f766e"></rect>
+          <path d="M21 17h22v5H32.5c2.7 1.3 4.6 3.6 5.2 6.5H43v4.5h-5.2c-.8 5.2-4.8 8.7-10.7 9.4L39.5 50h-7.2L20.5 41.2V37h5.2c4.4 0 7-1.6 7.7-4.5H21V28h12.1c-.9-2.7-3.4-4.2-7.5-4.2H21V17z" fill="#ffffff"></path>
+        </svg>
+        <span>RupeeEMI</span>
+      </a>
+
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="home-loan-emi-calculator.html" aria-current="page">Home Loan</a></li>
+            <li><a href="car-loan-emi-calculator.html">Car Loan</a></li>
+            <li><a href="personal-loan-emi-calculator.html">Personal Loan</a></li>
+            <li><a href="guides/index.html">Guides</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="theme-toggle" type="button" aria-label="Toggle color theme">
+          <span class="state-to-dark">
+            <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+            </svg>
+            <span class="theme-toggle-text">Dark</span>
+          </span>
+          <span class="state-to-light">
+            <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <span class="theme-toggle-text">Light</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <span class="page-eyebrow">Housing Finance</span>
+      <h1>Home Loan EMI Calculator</h1>
+      <p class="page-lead">
+        Estimate monthly home loan instalments for buying, building, or renovating a home in India. Test how extra monthly prepayments cut years and lakhs off your housing loan.
+      </p>
+      <div class="loan-tabs" role="navigation" aria-label="Loan calculators">
+        <a class="loan-tab" href="index.html">General EMI</a>
+        <a class="loan-tab" href="home-loan-emi-calculator.html" aria-current="page">Home Loan</a>
+        <a class="loan-tab" href="car-loan-emi-calculator.html">Car Loan</a>
+        <a class="loan-tab" href="personal-loan-emi-calculator.html">Personal Loan</a>
+      </div>
+    </section>
+
+    <section
+      id="emi-calculator"
+      class="calculator-grid"
+      aria-label="Home Loan EMI Calculator"
+      data-default-amount="5000000"
+      data-default-rate="8.6"
+      data-default-tenure="20"
+      data-default-unit="years"
+      data-max-years="30"
+    >
+      <div class="card calc-form-card">
+        <form id="emi-form" class="calc-form" novalidate>
+          <div class="input-group">
+            <div class="input-header">
+              <label for="loan-amount">Home Loan Amount</label>
+              <div class="input-affix">
+                <span class="affix-symbol" aria-hidden="true">₹</span>
+                <input
+                  id="loan-amount"
+                  name="loanAmount"
+                  class="num-input"
+                  type="number"
+                  inputmode="numeric"
+                  min="1000"
+                  max="1000000000"
+                  step="10000"
+                  value="5000000"
+                  aria-describedby="loan-amount-hint loan-amount-error"
+                  required
+                >
+              </div>
+            </div>
+            <input
+              id="loan-amount-slider"
+              class="calc-slider"
+              type="range"
+              min="100000"
+              max="50000000"
+              step="50000"
+              value="5000000"
+              aria-label="Home loan amount slider"
+            >
+            <div class="range-bounds" aria-hidden="true">
+              <span>₹1,00,000</span>
+              <span>₹5,00,00,000</span>
+            </div>
+            <span id="loan-amount-hint" class="field-hint">Enter your housing loan principal in rupees.</span>
+            <span id="loan-amount-error" class="field-error" role="alert" hidden></span>
+          </div>
+
+          <div class="input-group">
+            <div class="input-header">
+              <label for="interest-rate">Annual Interest Rate</label>
+              <div class="input-affix">
+                <input
+                  id="interest-rate"
+                  name="interestRate"
+                  class="num-input num-input--sm"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  max="50"
+                  step="0.05"
+                  value="8.6"
+                  aria-describedby="interest-rate-error"
+                  required
+                >
+                <span class="affix-symbol" aria-hidden="true">% p.a.</span>
+              </div>
+            </div>
+            <input
+              id="interest-rate-slider"
+              class="calc-slider"
+              type="range"
+              min="5"
+              max="16"
+              step="0.05"
+              value="8.6"
+              aria-label="Home loan interest rate slider"
+            >
+            <div class="range-bounds" aria-hidden="true">
+              <span>5%</span>
+              <span>16%</span>
+            </div>
+            <span id="interest-rate-error" class="field-error" role="alert" hidden></span>
+          </div>
+
+          <div class="input-group">
+            <div class="input-header">
+              <label for="loan-tenure">Loan Tenure</label>
+              <div class="input-control-row">
+                <div class="input-affix">
+                  <input
+                    id="loan-tenure"
+                    name="loanTenure"
+                    class="num-input num-input--sm"
+                    type="number"
+                    inputmode="decimal"
+                    min="1"
+                    max="600"
+                    step="any"
+                    value="20"
+                    aria-describedby="loan-tenure-error"
+                    required
+                  >
+                </div>
+                <div class="unit-toggle" role="group" aria-label="Tenure unit">
+                  <button type="button" class="unit-btn" data-tenure-unit="years" aria-pressed="true">Years</button>
+                  <button type="button" class="unit-btn" data-tenure-unit="months" aria-pressed="false">Months</button>
+                </div>
+              </div>
+            </div>
+            <input
+              id="loan-tenure-slider"
+              class="calc-slider"
+              type="range"
+              min="1"
+              max="30"
+              step="1"
+              value="20"
+              aria-label="Home loan tenure slider"
+            >
+            <div class="range-bounds" aria-hidden="true">
+              <span id="tenure-min-label">1 yr</span>
+              <span id="tenure-max-label">30 yrs</span>
+            </div>
+            <span id="loan-tenure-error" class="field-error" role="alert" hidden></span>
+          </div>
+
+          <div class="input-group">
+            <div class="input-header">
+              <label for="prepayment-amount">Extra Monthly Prepayment (Optional)</label>
+              <div class="input-affix">
+                <span class="affix-symbol" aria-hidden="true">₹</span>
+                <input
+                  id="prepayment-amount"
+                  name="prepaymentAmount"
+                  class="num-input"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  max="10000000"
+                  step="1000"
+                  value="0"
+                  aria-describedby="prepayment-hint prepayment-error"
+                >
+              </div>
+            </div>
+            <input
+              id="prepayment-slider"
+              class="calc-slider"
+              type="range"
+              min="0"
+              max="100000"
+              step="1000"
+              value="0"
+              aria-label="Extra monthly home loan prepayment slider"
+            >
+            <div class="range-bounds" aria-hidden="true">
+              <span>₹0</span>
+              <span>₹1,00,000/mo</span>
+            </div>
+            <span id="prepayment-hint" class="field-hint">Simulate paying extra each month toward your home loan principal.</span>
+            <span id="prepayment-error" class="field-error" role="alert" hidden></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Calculate EMI</button>
+            <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card results-card" aria-label="Home Loan EMI Results">
+        <div class="emi-highlight">
+          <div class="emi-label">Monthly Home Loan EMI</div>
+          <div id="result-emi" class="emi-value">₹43,708</div>
+          <div id="result-emi-subtext" class="emi-subtext">Payable for 240 months</div>
+        </div>
+
+        <div id="prepay-banner" class="prepay-banner" hidden>
+          Prepayment impact: You save <strong id="prepay-interest-saved">₹0</strong> in interest and finish <strong id="prepay-months-saved">0 months</strong> early.
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-label">Principal Amount</div>
+            <div id="result-principal" class="metric-value">₹50,00,000</div>
+            <div id="result-principal-pct" class="metric-share">47.7% of total</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Total Interest Payable</div>
+            <div id="result-interest" class="metric-value">₹54,89,953</div>
+            <div id="result-interest-pct" class="metric-share">52.3% of total</div>
+          </div>
+          <div class="metric-box metric-box--full">
+            <div class="metric-label">Total Payment (Principal + Interest)</div>
+            <div id="result-total" class="metric-value">₹1,04,89,953</div>
+          </div>
+        </div>
+
+        <div class="chart-section">
+          <div class="donut-wrap">
+            <svg class="donut-svg" viewBox="0 0 160 160" role="img" aria-labelledby="donut-title">
+              <title id="donut-title">Home loan principal vs interest breakdown chart</title>
+              <circle class="donut-track" cx="80" cy="80" r="58"></circle>
+              <circle id="donut-principal-arc" class="donut-principal" cx="80" cy="80" r="58" stroke-dasharray="173.8 364.42"></circle>
+            </svg>
+            <div class="donut-center">
+              <span class="donut-center-label">Total Outflow</span>
+              <span id="donut-center-val" class="donut-center-val">₹1,04,89,953</span>
+            </div>
+          </div>
+
+          <ul class="chart-legend">
+            <li class="legend-item">
+              <span class="legend-swatch legend-swatch--principal" aria-hidden="true"></span>
+              <span>Principal: <strong id="legend-principal">47.7%</strong></span>
+            </li>
+            <li class="legend-item">
+              <span class="legend-swatch legend-swatch--interest" aria-hidden="true"></span>
+              <span>Interest: <strong id="legend-interest">52.3%</strong></span>
+            </li>
+          </ul>
+        </div>
+
+        <p id="calc-live-status" class="visually-hidden" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <aside class="ad-slot ad-slot--banner" aria-label="Advertisement">
+      <span class="ad-slot-label">Advertisement</span>
+      <span>AdSense Responsive Banner Placeholder (min-height: 100px)</span>
+    </aside>
+
+    <section class="schedule-section" aria-labelledby="schedule-heading">
+      <div class="schedule-header">
+        <h2 id="schedule-heading">Home Loan Amortization Schedule</h2>
+        <div class="schedule-tools">
+          <button type="button" id="expand-all-btn" class="btn btn-secondary" aria-expanded="false">Expand all years</button>
+          <button type="button" id="print-btn" class="btn btn-secondary">Print schedule</button>
+          <button type="button" id="csv-btn" class="btn btn-secondary">Download CSV</button>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="schedule-caption" class="table-wrapper">
+        <table class="schedule-table">
+          <caption id="schedule-caption">Home loan year-wise and month-wise amortization schedule</caption>
+          <thead>
+            <tr>
+              <th scope="col">Year / Month</th>
+              <th scope="col">Opening Balance</th>
+              <th scope="col">Principal Paid</th>
+              <th scope="col">Interest Paid</th>
+              <th scope="col">Closing Balance</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="deferred-content">
+      <article class="card article-card">
+        <div class="prose">
+          <h2>Home Loan EMI Planning Guide for Indian Homebuyers</h2>
+          <p>
+            A residential housing loan is typically the longest and largest financial commitment an Indian household takes on, running anywhere from <strong>10 to 30 years</strong>. Typical housing loan interest rates from major public and private sector banks currently sit around <strong>8.35% to 9.75% per annum</strong> (approximate; check with your bank for current credit-score slabs). Because housing loans span hundreds of monthly compounding cycles, understanding rate structures, RBI benchmark resets, tax deductions, and prepayment math can save you ₹10 lakh to ₹25 lakh over the life of your loan.
+          </p>
+
+          <h3>Fixed vs. Floating Home Loan Interest Rates</h3>
+          <p>
+            When applying for a home loan in India, lenders offer two primary interest structures (plus hybrid variants that lock for 2–3 years before turning floating):
+          </p>
+          <ul>
+            <li><strong>Floating Interest Rate (Repo-Linked / EBLR):</strong> Under RBI rules, retail floating home loans from scheduled banks are linked to an External Benchmark Lending Rate—usually the RBI Repo Rate plus a fixed bank spread. When the RBI cuts the repo rate, your loan rate drops automatically at the next reset cycle. Equally important, individual floating-rate borrowers enjoy <strong>zero prepayment or foreclosure charges</strong>.</li>
+            <li><strong>Fixed Interest Rate:</strong> Your rate and monthly EMI remain locked for the fixed term regardless of RBI policy moves. However, fixed home loan quotes typically start 1% to 2% higher than floating rates and frequently carry a 2%–4% penalty if you prepay or refinance early.</li>
+          </ul>
+          <p>
+            Need a deeper side-by-side comparison? Read our full <a href="guides/fixed-vs-floating-interest-rate.html">Fixed vs. Floating Interest Rate Guide</a>.
+          </p>
+
+          <h3>How RBI Repo Rate Changes Impact Your EMI and Tenure</h3>
+          <p>
+            When the Reserve Bank of India raises the policy repo rate by 0.50% (50 basis points), banks transmit that hike to existing floating-rate home loans. Most Indian banks keep your monthly EMI unchanged initially and absorb the higher interest by <strong>extending your remaining tenure</strong>—unless extending the tenure pushes repayment past your retirement age, in which case they revise the EMI upward.
+          </p>
+          <p>
+            Consider a <strong>₹50,00,000</strong> home loan originally sanctioned at <strong>8.6% p.a.</strong> for <strong>20 years</strong> (monthly EMI = <strong>₹43,708</strong>, total interest = <strong>₹54,89,953</strong>). If your interest rate rises by just <strong>0.50% to 9.1% p.a.</strong>, matching that 20-year payoff requires raising your EMI to <strong>₹45,308</strong> (+₹1,600/month) and adds <strong>₹3,84,055</strong> in extra interest! Worse, if the bank leaves your EMI frozen at ₹43,708 instead of increasing it, the loan stretches beyond 24 years and costs substantially more. Whenever rates rise, asking your lender to step up your EMI—or adding a voluntary monthly prepayment—prevents silent tenure creep.
+          </p>
+
+          <!-- Ad Placeholder 2 -->
+          <aside class="ad-slot ad-slot--incontent" aria-label="Advertisement">
+            <span class="ad-slot-label">Advertisement</span>
+            <span>AdSense In-Content Display Placeholder (min-height: 250px)</span>
+          </aside>
+
+          <h3>Indian Home Loan Tax Deductions: Section 80C &amp; Section 24(b)</h3>
+          <p>
+            Tax rules significantly reduce the effective cost of a home loan for borrowers filing under India's <strong>Old Tax Regime</strong> (note that most Section 80C and self-occupied Section 24(b) deductions are not available under the default New Tax Regime—verify applicability with a qualified Chartered Accountant):
+          </p>
+          <div class="info-table-wrap">
+            <table class="info-table">
+              <thead>
+                <tr>
+                  <th scope="col">Income Tax Section</th>
+                  <th scope="col">Component Covered</th>
+                  <th scope="col">Annual Limit (Old Regime)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Section 80C</strong></td>
+                  <td>Home loan principal repayment + stamp duty &amp; registration (year of purchase)</td>
+                  <td>Up to ₹1,50,000 per financial year (combined 80C cap)</td>
+                </tr>
+                <tr>
+                  <td><strong>Section 24(b)</strong></td>
+                  <td>Home loan interest paid on self-occupied residential property</td>
+                  <td>Up to ₹2,00,000 per financial year (construction completed within 5 years)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            On a ₹50,00,000 home loan at 8.6% in Year 1, you pay <strong>₹98,313</strong> in principal and <strong>₹4,26,185</strong> in interest. Under the Old Tax Regime, a co-owned home (say 50:50 between two earning spouses who are both co-borrowers) allows each co-owner to claim up to ₹1.5 lakh under Section 80C and ₹2 lakh under Section 24(b) separately, subject to actual ownership share and payments made.
+          </p>
+
+          <h3>Worked Prepayment Example: Slashing Interest on a ₹50 Lakh Loan</h3>
+          <p>
+            Because early home loan EMIs are heavily interest-skewed, adding even a modest regular prepayment creates outsized savings. Let us compare two paths for our <strong>₹50,00,000</strong> loan at <strong>8.6% p.a.</strong> over <strong>20 years</strong>:
+          </p>
+          <ul>
+            <li><strong>Baseline (No Prepayment):</strong> Monthly EMI is <strong>₹43,708</strong> for 240 months. Total interest paid equals <strong>₹54,89,953</strong>, and total repayment is <strong>₹1,04,89,953</strong>.</li>
+            <li><strong>With ₹5,000 Extra Monthly Prepayment:</strong> Total monthly outflow is ₹48,708. Every extra ₹5,000 cuts unpaid principal immediately, reducing total interest to <strong>₹40,75,629</strong> and closing the loan in 187 months (15 years, 7 months). You save <strong>₹14,14,324</strong> in interest and become debt-free <strong>53 months (4.4 years) early</strong>!</li>
+          </ul>
+          <p>
+            Test your own prepayment number in the calculator above, or explore annual bonus strategies in our <a href="guides/how-prepayment-reduces-home-loan-emi.html">Home Loan Prepayment Guide</a>.
+          </p>
+
+          <section aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Home Loan EMI FAQs</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Should I choose a fixed or floating home loan interest rate in India?</summary>
+                <div class="faq-answer">
+                  <p>Most Indian borrowers choose repo-linked floating rates because they start 1%–2% lower than fixed rates and carry zero prepayment penalties for individual borrowers under RBI guidelines.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>When RBI changes the repo rate, does my EMI or tenure change?</summary>
+                <div class="faq-answer">
+                  <p>Typically, banks extend or shorten your remaining loan tenure first while keeping your EMI constant, up to your retirement age ceiling. If tenure hits the maximum cap, the bank revises your monthly EMI instead.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>What tax deductions apply under Section 80C and Section 24(b)?</summary>
+                <div class="faq-answer">
+                  <p>Under the Old Tax Regime, you can claim up to ₹1.5 lakh/year on principal repayment (Section 80C) and up to ₹2 lakh/year on interest for a self-occupied property (Section 24(b)), subject to statutory rules. Check with a tax advisor before filing.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>How much interest can partial prepayments save on a ₹50 lakh home loan?</summary>
+                <div class="faq-answer">
+                  <p>Adding ₹5,000 extra per month on a ₹50,00,000 loan at 8.6% over 20 years saves ₹14,14,324 in interest and cuts 53 months off your tenure.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Are there foreclosure penalties on floating-rate home loans?</summary>
+                <div class="faq-answer">
+                  <p>No. RBI prohibits banks and housing finance companies from charging prepayment or foreclosure fees on floating-rate home loans issued to individual borrowers for non-business use.</p>
+                </div>
+              </details>
+            </div>
+          </section>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-heading">RupeeEMI</p>
+        <p>Fast, transparent loan planning tools and financial guides built for Indian borrowers. All calculations run privately in your browser.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Calculators</p>
+        <ul class="footer-links">
+          <li><a href="index.html">EMI Calculator</a></li>
+          <li><a href="home-loan-emi-calculator.html">Home Loan EMI Calculator</a></li>
+          <li><a href="car-loan-emi-calculator.html">Car Loan EMI Calculator</a></li>
+          <li><a href="personal-loan-emi-calculator.html">Personal Loan EMI Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Financial Guides</p>
+        <ul class="footer-links">
+          <li><a href="guides/index.html">All Guides Hub</a></li>
+          <li><a href="guides/how-prepayment-reduces-home-loan-emi.html">Home Loan Prepayment</a></li>
+          <li><a href="guides/fixed-vs-floating-interest-rate.html">Fixed vs Floating Rate</a></li>
+          <li><a href="guides/ideal-emi-to-income-ratio.html">EMI-to-Income Ratio</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Trust &amp; Legal</p>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms &amp; Disclaimer</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">
+      <strong>Financial Disclaimer:</strong> All EMI figures, amortization tables, and guides on RupeeEMI are for educational and informational estimates only and do not constitute financial advice or loan offers. Actual bank EMIs may vary due to processing fees, rounding conventions, or lender policies.
+    </p>
+    <div class="footer-bottom">
+      <span>&copy; 2026 RupeeEMI. All calculations run locally in your browser.</span>
+      <span>Built by <a href="about.html">Deepak kumar</a></span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch (e) {}
+  </script>
+  <title>Car Loan EMI Calculator India — Auto Loan Down Payment, Tenure &amp; Schedule | RupeeEMI</title>
+  <meta name="description" content="Free Car Loan EMI Calculator for India. Compare 3, 5, and 7-year tenures, learn the 20% down payment rule, new vs used car rates, foreclosure fees, and download CSV schedule.">
+  <link rel="canonical" href="https://yourdomain.com/car-loan-emi-calculator.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RupeeEMI">
+  <meta property="og:title" content="Car Loan EMI Calculator India | RupeeEMI">
+  <meta property="og:description" content="Calculate monthly Car Loan EMI in India with principal vs interest chart, depreciation-safe tenure advice, and year-wise amortization table.">
+  <meta property="og:url" content="https://yourdomain.com/car-loan-emi-calculator.html">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "RupeeEMI Car Loan EMI Calculator",
+    "url": "https://yourdomain.com/car-loan-emi-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "description": "Free Indian Car Loan EMI Calculator with interactive sliders, donut breakdown, prepayment savings, and CSV schedule export."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why is a 20% down payment recommended when buying a car on loan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A car loses roughly 15% to 20% of its market value the moment it leaves the showroom. Paying at least 20% upfront prevents negative equity—owing the bank more than your vehicle's resale value—and lowers your monthly EMI."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Should I take a 5-year or 7-year car loan in India?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A 3 to 5-year car loan is usually smarter because cars depreciate rapidly. On an ₹8,00,000 loan at 9.2%, stretching from 5 years to 7 years increases total interest from ₹2,01,067 to ₹2,88,019 while leaving debt on an aging vehicle."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How much higher are used car loan interest rates compared to new cars?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "New car loans in India generally range around 8.75% to 11.50% p.a., whereas pre-owned car loans typically carry 11.50% to 16.50% p.a. (approximate; check with your bank) with shorter maximum tenures and lower loan-to-value limits."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do Indian banks charge foreclosure fees on car loans?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Because most auto loans in India are fixed-rate contracts, lenders commonly enforce a 6 to 12-month lock-in period followed by a 2% to 5% foreclosure or part-prepayment charge (plus GST) on the outstanding principal."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I spot a flat-rate vs reducing-balance car loan quote at a dealership?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Compare the monthly EMI quoted by the dealer against our reducing-balance calculator. If a dealer quotes an 8.5% rate on ₹8,00,000 for 5 years but asks for ~₹19,000/month instead of ₹16,413/month, they are quoting a flat rate."
+        }
+      }
+    ]
+  }
+  </script>
+  <script defer src="js/calculator.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <svg class="site-logo-mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#0f766e"></rect>
+          <path d="M21 17h22v5H32.5c2.7 1.3 4.6 3.6 5.2 6.5H43v4.5h-5.2c-.8 5.2-4.8 8.7-10.7 9.4L39.5 50h-7.2L20.5 41.2V37h5.2c4.4 0 7-1.6 7.7-4.5H21V28h12.1c-.9-2.7-3.4-4.2-7.5-4.2H21V17z" fill="#ffffff"></path>
+        </svg>
+        <span>RupeeEMI</span>
+      </a>
+
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="home-loan-emi-calculator.html">Home Loan</a></li>
+            <li><a href="car-loan-emi-calculator.html" aria-current="page">Car Loan</a></li>
+            <li><a href="personal-loan-emi-calculator.html">Personal Loan</a></li>
+            <li><a href="guides/index.html">Guides</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="theme-toggle" type="button" aria-label="Toggle color theme">
+          <span class="state-to-dark">
+            <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+            </svg>
+            <span class="theme-toggle-text">Dark</span>
+          </span>
+          <span class="state-to-light">
+            <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <span class="theme-toggle-text">Light</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <span class="page-eyebrow">Auto Finance</span>
+      <h1>Car Loan EMI Calculator</h1>
+      <p class="page-lead">
+        Calculate your monthly car loan EMI in seconds before visiting the dealership. Compare 3-year, 5-year, and 7-year auto loan tenures and see exact total interest payable.
+      </p>
+      <div class="loan-tabs" role="navigation" aria-label="Loan calculators">
+        <a class="loan-tab" href="index.html">General EMI</a>
+        <a class="loan-tab" href="home-loan-emi-calculator.html">Home Loan</a>
+        <a class="loan-tab" href="car-loan-emi-calculator.html" aria-current="page">Car Loan</a>
+        <a class="loan-tab" href="personal-loan-emi-calculator.html">Personal Loan</a>
+      </div>
+    </section>
+
+    <section
+      id="emi-calculator"
+      class="calculator-grid"
+      aria-label="Car Loan EMI Calculator"
+      data-default-amount="800000"
+      data-default-rate="9.2"
+      data-default-tenure="5"
+      data-default-unit="years"
+      data-max-years="10"
+    >
+      <div class="card calc-form-card">
+        <form id="emi-form" class="calc-form" novalidate>
+          <div class="input-group">
+            <div class="input-header">
+              <label for="loan-amount">Car Loan Amount</label>
+              <div class="input-affix">
+                <span class="affix-symbol" aria-hidden="true">₹</span>
+                <input
+                  id="loan-amount"
+                  name="loanAmount"
+                  class="num-input"
+                  type="number"
+                  inputmode="numeric"
+                  min="1000"
+                  max="1000000000"
+                  step="5000"
+                  value="800000"
+                  aria-describedby="loan-amount-hint loan-amount-error"
+                  required
+                >
+              </div>
+            </div>
+            <input
+              id="loan-amount-slider"
+              class="calc-slider"
+              type="range"
+              min="100000"
+              max="10000000"
+              step="25000"
+              value="800000"
+              aria-label="Car loan amount slider"
+            >
+            <div class="range-bounds" aria-hidden="true">
+              <span>₹1,00,000</span>
+              <span>₹1,00,00,000</span>
+            </div>
+            <span id="loan-amount-hint" class="field-hint">On-road price minus your down payment.</span>
+            <span id="loan-amount-error" class="field-error" role="alert" hidden></span>
+          </div>
+
+          <div class="input-group">
+            <div class="input-header">
+              <label for="interest-rate">Annual Interest Rate</label>
+              <div class="input-affix">
+                <input
+                  id="interest-rate"
+                  name="interestRate"
+                  class="num-input num-input--sm"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  max="50"
+                  step="0.05"
+                  value="9.2"
+                  aria-describedby="interest-rate-error"
+                  required
+                >
+                <span class="affix-symbol" aria-hidden="true">% p.a.</span>
+              </div>
+            </div>
+            <input
+              id="interest-rate-slider"
+              class="calc-slider"
+              type="range"
+              min="5"
+              max="20"
+              step="0.1"
+              value="9.2"
+              aria-label="Car loan interest rate slider"
+            >
+            <div class="range-bounds" aria-hidden="true">
+              <span>5%</span>
+              <span>20%</span>
+            </div>
+            <span id="interest-rate-error" class="field-error" role="alert" hidden></span>
+          </div>
+
+          <div class="input-group">
+            <div class="input-header">
+              <label for="loan-tenure">Loan Tenure</label>
+              <div class="input-control-row">
+                <div class="input-affix">
+                  <input
+                    id="loan-tenure"
+                    name="loanTenure"
+                    class="num-input num-input--sm"
+                    type="number"
+                    inputmode="decimal"
+                    min="1"
+                    max="600"
+                    step="any"
+                    value="5"
+                    aria-describedby="loan-tenure-error"
+                    required
+                  >
+                </div>
+                <div class="unit-toggle" role="group" aria-label="Tenure unit">
+                  <button type="button" class="unit-btn" data-tenure-unit="years" aria-pressed="true">Years</button>
+                  <button type="button" class="unit-btn" data-tenure-unit="months" aria-pressed="false">Months</button>
+                </div>
+              </div>
+            </div>
+            <input
+              id="loan-tenure-slider"
+              class="calc-slider"
+              type="range"
+              min="1"
+              max="10"
+              step="1"
+              value="5"
+              aria-label="Car loan tenure slider"
+            >
+            <div class="range-bounds" aria-hidden="true">
+              <span id="tenure-min-label">1 yr</span>
+              <span id="tenure-max-label">10 yrs</span>
+            </div>
+            <span id="loan-tenure-error" class="field-error" role="alert" hidden></span>
+          </div>
+
+          <div class="input-group">
+            <div class="input-header">
+              <label for="prepayment-amount">Extra Monthly Prepayment (Optional)</label>
+              <div class="input-affix">
+                <span class="affix-symbol" aria-hidden="true">₹</span>
+                <input
+                  id="prepayment-amount"
+                  name="prepaymentAmount"
+                  class="num-input"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  max="10000000"
+                  step="500"
+                  value="0"
+                  aria-describedby="prepayment-hint prepayment-error"
+                >
+              </div>
+            </div>
+            <input
+              id="prepayment-slider"
+              class="calc-slider"
+              type="range"
+              min="0"
+              max="50000"
+              step="500"
+              value="0"
+              aria-label="Extra monthly car loan prepayment slider"
+            >
+            <div class="range-bounds" aria-hidden="true">
+              <span>₹0</span>
+              <span>₹50,000/mo</span>
+            </div>
+            <span id="prepayment-hint" class="field-hint">Check how paying extra each month shortens your car loan.</span>
+            <span id="prepayment-error" class="field-error" role="alert" hidden></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Calculate EMI</button>
+            <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card results-card" aria-label="Car Loan EMI Results">
+        <div class="emi-highlight">
+          <div class="emi-label">Monthly Car Loan EMI</div>
+          <div id="result-emi" class="emi-value">₹16,684</div>
+          <div id="result-emi-subtext" class="emi-subtext">Payable for 60 months</div>
+        </div>
+
+        <div id="prepay-banner" class="prepay-banner" hidden>
+          Prepayment impact: You save <strong id="prepay-interest-saved">₹0</strong> in interest and finish <strong id="prepay-months-saved">0 months</strong> early.
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-label">Principal Amount</div>
+            <div id="result-principal" class="metric-value">₹8,00,000</div>
+            <div id="result-principal-pct" class="metric-share">79.9% of total</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Total Interest Payable</div>
+            <div id="result-interest" class="metric-value">₹2,01,067</div>
+            <div id="result-interest-pct" class="metric-share">20.1% of total</div>
+          </div>
+          <div class="metric-box metric-box--full">
+            <div class="metric-label">Total Payment (Principal + Interest)</div>
+            <div id="result-total" class="metric-value">₹10,01,067</div>
+          </div>
+        </div>
+
+        <div class="chart-section">
+          <div class="donut-wrap">
+            <svg class="donut-svg" viewBox="0 0 160 160" role="img" aria-labelledby="donut-title">
+              <title id="donut-title">Car loan principal vs interest breakdown chart</title>
+              <circle class="donut-track" cx="80" cy="80" r="58"></circle>
+              <circle id="donut-principal-arc" class="donut-principal" cx="80" cy="80" r="58" stroke-dasharray="291 364.42"></circle>
+            </svg>
+            <div class="donut-center">
+              <span class="donut-center-label">Total Outflow</span>
+              <span id="donut-center-val" class="donut-center-val">₹10,01,067</span>
+            </div>
+          </div>
+
+          <ul class="chart-legend">
+            <li class="legend-item">
+              <span class="legend-swatch legend-swatch--principal" aria-hidden="true"></span>
+              <span>Principal: <strong id="legend-principal">79.9%</strong></span>
+            </li>
+            <li class="legend-item">
+              <span class="legend-swatch legend-swatch--interest" aria-hidden="true"></span>
+              <span>Interest: <strong id="legend-interest">20.1%</strong></span>
+            </li>
+          </ul>
+        </div>
+
+        <p id="calc-live-status" class="visually-hidden" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <aside class="ad-slot ad-slot--banner" aria-label="Advertisement">
+      <span class="ad-slot-label">Advertisement</span>
+      <span>AdSense Responsive Banner Placeholder (min-height: 100px)</span>
+    </aside>
+
+    <section class="schedule-section" aria-labelledby="schedule-heading">
+      <div class="schedule-header">
+        <h2 id="schedule-heading">Car Loan Amortization Schedule</h2>
+        <div class="schedule-tools">
+          <button type="button" id="expand-all-btn" class="btn btn-secondary" aria-expanded="false">Expand all years</button>
+          <button type="button" id="print-btn" class="btn btn-secondary">Print schedule</button>
+          <button type="button" id="csv-btn" class="btn btn-secondary">Download CSV</button>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="schedule-caption" class="table-wrapper">
+        <table class="schedule-table">
+          <caption id="schedule-caption">Car loan year-wise and month-wise amortization schedule</caption>
+          <thead>
+            <tr>
+              <th scope="col">Year / Month</th>
+              <th scope="col">Opening Balance</th>
+              <th scope="col">Principal Paid</th>
+              <th scope="col">Interest Paid</th>
+              <th scope="col">Closing Balance</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="deferred-content">
+      <article class="card article-card">
+        <div class="prose">
+          <h2>Car Loan EMI Planning Guide: Buying Smart Without Overpaying</h2>
+          <p>
+            Unlike residential property, a car is a <strong>depreciating asset</strong> that loses resale value every single year while costing fuel, insurance, servicing, and RTO taxes. Because of this, financing a car requires tighter discipline than financing a home: you want an affordable monthly EMI without stretching the loan so long that interest charges and depreciation work against your net worth.
+          </p>
+
+          <h3>The 20% Down Payment Rule (and the 20/4/10 Framework)</h3>
+          <p>
+            Although many Indian banks advertise "up to 90% or 100% on-road financing" for salaried buyers, taking a zero-down-payment car loan exposes you to <strong>negative equity</strong>—where your outstanding bank balance exceeds what the car could fetch if sold or totalled in an accident. A new vehicle typically drops 15%–20% in value during its first year alone.
+          </p>
+          <p>
+            Financial planners widely recommend the <strong>20/4/10 car-buying rule</strong>:
+          </p>
+          <ul>
+            <li><strong>20% minimum down payment:</strong> Pay at least one-fifth of the on-road price upfront (e.g., ₹2,00,000 down on a ₹10,00,000 car, financing only ₹8,00,000).</li>
+            <li><strong>4-year (or 3–5 year) maximum tenure:</strong> Clear the debt while the vehicle still holds meaningful warranty coverage and resale value.</li>
+            <li><strong>10%–15% of net monthly income cap:</strong> Keep your monthly car EMI—and ideally total car EMI plus fuel/insurance—within comfortable household cash flow. See <a href="guides/ideal-emi-to-income-ratio.html">Ideal EMI-to-Income Ratio</a> for full budgeting benchmarks.</li>
+          </ul>
+
+          <h3>Why Shorter Tenures (3–5 Years) Offset Vehicle Depreciation</h3>
+          <p>
+            Car dealers frequently pitch 7-year (84-month) auto loans to make an expensive SUV look cheap per month. Let us examine the exact math on an <strong>₹8,00,000 car loan at 9.2% p.a.</strong> across three tenures:
+          </p>
+          <div class="info-table-wrap">
+            <table class="info-table">
+              <thead>
+                <tr>
+                  <th scope="col">Tenure</th>
+                  <th scope="col">Monthly EMI</th>
+                  <th scope="col">Total Interest Paid</th>
+                  <th scope="col">Total Repayment</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>3 Years (36 mos)</td>
+                  <td>₹25,514</td>
+                  <td>₹1,18,515</td>
+                  <td>₹9,18,515</td>
+                </tr>
+                <tr>
+                  <td>5 Years (60 mos)</td>
+                  <td>₹16,684</td>
+                  <td>₹2,01,067</td>
+                  <td>₹10,01,067</td>
+                </tr>
+                <tr>
+                  <td>7 Years (84 mos)</td>
+                  <td>₹12,953</td>
+                  <td>₹2,88,019</td>
+                  <td>₹10,88,019</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Choosing 3 years instead of 7 years saves <strong>₹1,69,504</strong> in interest! Even comparing 5 years against 7 years saves <strong>₹86,952</strong> and avoids still paying EMIs in Years 6 and 7 when factory warranties expire and major tire, clutch, or battery replacements begin.
+          </p>
+
+          <!-- Ad Placeholder 2 -->
+          <aside class="ad-slot ad-slot--incontent" aria-label="Advertisement">
+            <span class="ad-slot-label">Advertisement</span>
+            <span>AdSense In-Content Display Placeholder (min-height: 250px)</span>
+          </aside>
+
+          <h3>New Car vs. Used Car Loan Interest Rates</h3>
+          <p>
+            Interest rates differ noticeably depending on whether you finance a brand-new showroom car or a pre-owned vehicle (all ranges below are <strong>approximate; check with your bank</strong>):
+          </p>
+          <ul>
+            <li><strong>New Car Loans (~8.75% – 11.50% p.a.):</strong> Public sector banks and leading private banks offer lower rates, electric vehicle (EV) green discounts of 0.15%–0.25%, and tenures up to 7 years.</li>
+            <li><strong>Used / Pre-Owned Car Loans (~11.50% – 16.50% p.a.):</strong> Because older cars carry higher mechanical and resale uncertainty, banks charge 3%–5% more, limit funding to 70%–80% of valuation, and cap tenure so the car's age at loan maturity stays under 8–10 years.</li>
+          </ul>
+          <p>
+            For example, borrowing <strong>₹8,00,000 over 5 years</strong> at a used-car rate of <strong>13.5% p.a.</strong> costs <strong>₹18,408/month</strong> and <strong>₹3,04,473</strong> in total interest—over ₹1,03,406 more than a 9.2% new-car loan.
+          </p>
+
+          <h3>Foreclosure Charges &amp; Dealership Flat-Rate Warnings</h3>
+          <p>
+            Unlike floating-rate home loans, most Indian car loans are <strong>fixed-rate contracts</strong>. That carries two practical consequences:
+          </p>
+          <ol>
+            <li><strong>Prepayment &amp; Foreclosure Penalties:</strong> Most banks enforce a 6 to 12-month lock-in period and charge 2% to 5% (plus 18% GST) on the remaining principal if you foreclose early. Some public sector banks waive foreclosure fees after 1–2 years—always ask before signing.</li>
+            <li><strong>Watch Out for Flat Rates:</strong> Dealership finance desks sometimes advertise "8% flat interest." On ₹8,00,000 over 5 years, 8% flat means paying ₹64,000 interest every single year (₹3,20,000 total)—which actually equals roughly <strong>14.4%</strong> reducing-balance! Learn how to convert quotes instantly in <a href="guides/reducing-balance-vs-flat-interest-rate.html">Reducing-Balance vs. Flat Interest Rate</a>.</li>
+          </ol>
+
+          <h3>Bank Financing vs. Dealership Financing &amp; Hypothecation Removal</h3>
+          <p>
+            Before stepping into a showroom, collect a pre-approved car loan quote directly from your primary salary bank or a leading public sector bank. Dealership finance desks sometimes earn dealer-payout commissions by pitching higher interest slabs or bundling inflated extended warranties and accessories into the loan amount. Keeping accessories, ceramic coating, and extended warranty separate—and paying for them upfront—prevents you from paying 9%–11% interest on add-ons for five years.
+          </p>
+          <p>
+            Also remember that every financed vehicle carries <strong>bank hypothecation</strong> on its Registration Certificate (RC). Once your final EMI clears, collect the bank's <strong>No Objection Certificate (NOC)</strong> and Form 35 promptly and submit them at your local RTO (or via Parivahan online where supported) to remove hypothecation—otherwise selling or transferring the car later becomes unnecessarily complicated.
+          </p>
+
+          <section aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Car Loan EMI FAQs</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>Why is a 20% down payment recommended when buying a car on loan?</summary>
+                <div class="faq-answer">
+                  <p>Cars depreciate 15%–20% in the first year. Putting 20% down ensures your loan balance stays below the car's resale value and lowers total interest paid.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Should I take a 5-year or 7-year car loan in India?</summary>
+                <div class="faq-answer">
+                  <p>A 3 to 5-year tenure is financially safer. On ₹8,00,000 at 9.2%, a 7-year loan costs ₹2,88,019 in interest compared to ₹2,01,067 over 5 years—an extra ₹86,952 on a depreciating asset.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>How much higher are used car loan interest rates compared to new cars?</summary>
+                <div class="faq-answer">
+                  <p>New car loans typically cost around 8.75%–11.50% p.a., while used car loans range around 11.50%–16.50% p.a. (approximate; check with your bank) with stricter valuation caps.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>Do Indian banks charge foreclosure fees on car loans?</summary>
+                <div class="faq-answer">
+                  <p>Usually yes, because auto loans are mostly fixed-rate. Expect a 6–12 month lock-in and a 2%–5% foreclosure penalty unless your lender explicitly waives it.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>How do I spot a flat-rate vs reducing-balance quote at a dealership?</summary>
+                <div class="faq-answer">
+                  <p>Enter the dealer's loan amount, rate, and tenure into this calculator. If their quoted monthly EMI is noticeably higher than our reducing-balance EMI, the dealer is quoting a flat rate.</p>
+                </div>
+              </details>
+            </div>
+          </section>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-heading">RupeeEMI</p>
+        <p>Fast, transparent loan planning tools and financial guides built for Indian borrowers. All calculations run privately in your browser.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Calculators</p>
+        <ul class="footer-links">
+          <li><a href="index.html">EMI Calculator</a></li>
+          <li><a href="home-loan-emi-calculator.html">Home Loan EMI Calculator</a></li>
+          <li><a href="car-loan-emi-calculator.html">Car Loan EMI Calculator</a></li>
+          <li><a href="personal-loan-emi-calculator.html">Personal Loan EMI Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Financial Guides</p>
+        <ul class="footer-links">
+          <li><a href="guides/index.html">All Guides Hub</a></li>
+          <li><a href="guides/reducing-balance-vs-flat-interest-rate.html">Reducing vs Flat Rate</a></li>
+          <li><a href="guides/ideal-emi-to-income-ratio.html">EMI-to-Income Ratio</a></li>
+          <li><a href="guides/how-credit-score-impacts-loan-emi.html">Credit Score Impact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Trust &amp; Legal</p>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms &amp; Disclaimer</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">
+      <strong>Financial Disclaimer:</strong> All EMI figures, amortization tables, and guides on RupeeEMI are for educational and informational estimates only and do not constitute financial advice or loan offers. Actual bank EMIs may vary due to processing fees, rounding conventions, or lender policies.
+    </p>
+    <div class="footer-bottom">
+      <span>&copy; 2026 RupeeEMI. All calculations run locally in your browser.</span>
+      <span>Built by <a href="about.html">Deepak kumar</a></span>
+    </div>
+  </footer>
+</body>
+</html>

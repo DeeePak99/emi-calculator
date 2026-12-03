@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch (e) {}
+  </script>
+  <title>Financial &amp; Loan EMI Guides for India — Save Interest &amp; Borrow Smart | RupeeEMI</title>
+  <meta name="description" content="In-depth guides for Indian borrowers: home loan prepayment math, reducing-balance vs flat rates, fixed vs floating rates, ideal EMI-to-income ratio, CIBIL impact, and amortization schedules.">
+  <link rel="canonical" href="https://yourdomain.com/guides/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RupeeEMI">
+  <meta property="og:title" content="Indian Loan &amp; EMI Guides Hub | RupeeEMI">
+  <meta property="og:description" content="Practical, math-backed guides helping Indian borrowers choose the right loan rate, tenure, and prepayment strategy.">
+  <meta property="og:url" content="https://yourdomain.com/guides/">
+  <link rel="stylesheet" href="../css/style.css">
+  <script defer src="../js/main.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="../index.html">
+        <svg class="site-logo-mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#0f766e"></rect>
+          <path d="M21 17h22v5H32.5c2.7 1.3 4.6 3.6 5.2 6.5H43v4.5h-5.2c-.8 5.2-4.8 8.7-10.7 9.4L39.5 50h-7.2L20.5 41.2V37h5.2c4.4 0 7-1.6 7.7-4.5H21V28h12.1c-.9-2.7-3.4-4.2-7.5-4.2H21V17z" fill="#ffffff"></path>
+        </svg>
+        <span>RupeeEMI</span>
+      </a>
+
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../home-loan-emi-calculator.html">Home Loan</a></li>
+            <li><a href="../car-loan-emi-calculator.html">Car Loan</a></li>
+            <li><a href="../personal-loan-emi-calculator.html">Personal Loan</a></li>
+            <li><a href="index.html" aria-current="page">Guides</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="theme-toggle" type="button" aria-label="Toggle color theme">
+          <span class="state-to-dark">
+            <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+            </svg>
+            <span class="theme-toggle-text">Dark</span>
+          </span>
+          <span class="state-to-light">
+            <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <span class="theme-toggle-text">Light</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <span class="page-eyebrow">Financial Education</span>
+      <h1>Loan &amp; EMI Planning Guides</h1>
+      <p class="page-lead">
+        Clear, math-verified guides written for Indian borrowers. Learn how interest methods, credit scores, prepayment habits, and safe debt ratios work before you sign any loan agreement.
+      </p>
+    </section>
+
+    <section class="guides-grid" aria-label="Financial Guides">
+      <article class="card guide-card">
+        <div>
+          <div class="guide-meta">Home Loans &amp; Savings</div>
+          <h2><a href="how-prepayment-reduces-home-loan-emi.html">How Prepayment Reduces Your Home Loan Interest &amp; Tenure</a></h2>
+          <p>See exact Indian Rupee math showing how paying just ₹4,000–₹10,000 extra each month—or one extra EMI per year—slashes decades off a 20-year housing loan.</p>
+        </div>
+        <a class="btn btn-secondary" href="how-prepayment-reduces-home-loan-emi.html">Read Guide</a>
+      </article>
+
+      <article class="card guide-card">
+        <div>
+          <div class="guide-meta">Interest Math</div>
+          <h2><a href="reducing-balance-vs-flat-interest-rate.html">Reducing-Balance vs. Flat Interest Rate: True Cost Compared</a></h2>
+          <p>Discover why a "10% flat rate" at a car dealer or consumer lender actually costs nearly 17.9% reducing-balance, with side-by-side conversion formulas and tables.</p>
+        </div>
+        <a class="btn btn-secondary" href="reducing-balance-vs-flat-interest-rate.html">Read Guide</a>
+      </article>
+
+      <article class="card guide-card">
+        <div>
+          <div class="guide-meta">Rate Selection</div>
+          <h2><a href="fixed-vs-floating-interest-rate.html">Fixed vs. Floating Interest Rate: Which Should You Choose?</a></h2>
+          <p>Compare RBI repo-linked floating rates against fixed-rate loans, understand tenure extensions, and use our practical 5-point decision framework.</p>
+        </div>
+        <a class="btn btn-secondary" href="fixed-vs-floating-interest-rate.html">Read Guide</a>
+      </article>
+
+      <article class="card guide-card">
+        <div>
+          <div class="guide-meta">Budgeting &amp; DTI</div>
+          <h2><a href="ideal-emi-to-income-ratio.html">Ideal EMI-to-Income Ratio: How Much Loan Can You Safely Afford?</a></h2>
+          <p>Learn how Indian banks calculate FOIR/DTI, how the 50/30/20 budget maps to loan EMIs, and exact monthly EMI caps across ₹40k to ₹1.5L salaries.</p>
+        </div>
+        <a class="btn btn-secondary" href="ideal-emi-to-income-ratio.html">Read Guide</a>
+      </article>
+
+      <article class="card guide-card">
+        <div>
+          <div class="guide-meta">Credit Score (CIBIL)</div>
+          <h2><a href="how-credit-score-impacts-loan-emi.html">How Your Credit Score Impacts Loan Interest Rates &amp; EMIs</a></h2>
+          <p>See how moving from a 680 score to 760+ saves ₹5.4 lakh on a ₹20 lakh home loan, plus five actionable steps to improve credit health before applying.</p>
+        </div>
+        <a class="btn btn-secondary" href="how-credit-score-impacts-loan-emi.html">Read Guide</a>
+      </article>
+
+      <article class="card guide-card">
+        <div>
+          <div class="guide-meta">Amortization</div>
+          <h2><a href="loan-amortization-schedule-explained.html">Loan Amortization Schedule Explained: Reading Every Column</a></h2>
+          <p>Understand why Year 1 EMIs are interest-heavy, how principal accelerates past the crossover point, and how to use our CSV export to plan prepayments.</p>
+        </div>
+        <a class="btn btn-secondary" href="loan-amortization-schedule-explained.html">Read Guide</a>
+      </article>
+    </section>
+
+    <section class="guide-cta-box" aria-label="Calculator shortcuts">
+      <p>Ready to test these concepts with your own numbers?</p>
+      <div class="loan-tabs" style="margin:0;">
+        <a class="btn btn-primary" href="../index.html">General EMI</a>
+        <a class="btn btn-secondary" href="../home-loan-emi-calculator.html">Home Loan</a>
+        <a class="btn btn-secondary" href="../car-loan-emi-calculator.html">Car Loan</a>
+        <a class="btn btn-secondary" href="../personal-loan-emi-calculator.html">Personal Loan</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-heading">RupeeEMI</p>
+        <p>Fast, transparent loan planning tools and financial guides built for Indian borrowers. All calculations run privately in your browser.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Calculators</p>
+        <ul class="footer-links">
+          <li><a href="../index.html">EMI Calculator</a></li>
+          <li><a href="../home-loan-emi-calculator.html">Home Loan EMI Calculator</a></li>
+          <li><a href="../car-loan-emi-calculator.html">Car Loan EMI Calculator</a></li>
+          <li><a href="../personal-loan-emi-calculator.html">Personal Loan EMI Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Financial Guides</p>
+        <ul class="footer-links">
+          <li><a href="index.html">All Guides Hub</a></li>
+          <li><a href="how-prepayment-reduces-home-loan-emi.html">Home Loan Prepayment</a></li>
+          <li><a href="reducing-balance-vs-flat-interest-rate.html">Reducing vs Flat Rate</a></li>
+          <li><a href="ideal-emi-to-income-ratio.html">EMI-to-Income Ratio</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Trust &amp; Legal</p>
+        <ul class="footer-links">
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="../terms.html">Terms &amp; Disclaimer</a></li>
+          <li><a href="../sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">
+      <strong>Financial Disclaimer:</strong> All EMI figures, amortization tables, and guides on RupeeEMI are for educational and informational estimates only and do not constitute financial advice or loan offers. Actual bank EMIs may vary due to processing fees, rounding conventions, or lender policies.
+    </p>
+    <div class="footer-bottom">
+      <span>&copy; 2026 RupeeEMI. All calculations run locally in your browser.</span>
+      <span>Built by <a href="../about.html">Deepak kumar</a></span>
+    </div>
+  </footer>
+</body>
+</html>

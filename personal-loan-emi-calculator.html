@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch (e) {}
+  </script>
+  <title>Personal Loan EMI Calculator India — Credit Score, Fees, DTI &amp; Schedule | RupeeEMI</title>
+  <meta name="description" content="Calculate Personal Loan EMI in India (₹). Learn how CIBIL scores change loan rates, spot processing fees &amp; APR, calculate safe DTI ratios, evaluate balance transfers, and download CSV schedules.">
+  <link rel="canonical" href="https://yourdomain.com/personal-loan-emi-calculator.html">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="RupeeEMI">
+  <meta property="og:title" content="Personal Loan EMI Calculator India | RupeeEMI">
+  <meta property="og:description" content="Instant Personal Loan EMI calculator for Indian borrowers with CIBIL rate comparison, DTI guidance, prepayment savings, and CSV schedule download.">
+  <meta property="og:url" content="https://yourdomain.com/personal-loan-emi-calculator.html">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "RupeeEMI Personal Loan EMI Calculator",
+    "url": "https://yourdomain.com/personal-loan-emi-calculator.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "INR"
+    },
+    "description": "Free Personal Loan EMI Calculator for India with reducing-balance math, prepayment savings, and downloadable amortization schedule."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How does my CIBIL score affect my personal loan interest rate in India?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Because personal loans are unsecured, banks price risk heavily on credit scores. A CIBIL score of 750+ often unlocks rates around 10.5% to 12.5% p.a., while scores between 650 and 700 may attract 15% to 20%+ p.a. (approximate; check with your bank)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What hidden fees or charges apply to personal loans besides the EMI?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Expect a one-time processing fee (typically 1% to 2.5% of the loan plus 18% GST), stamp duty or documentation charges, broken-period interest before the first EMI cycle, and potential 2%–5% foreclosure penalties."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is a safe Debt-to-Income (DTI) ratio for taking a personal loan?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Keep all combined monthly EMIs—including home, car, credit card, and personal loan EMIs—below 35% to 40% of your net monthly take-home pay so household emergencies don't trigger missed payments."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When does a personal loan balance transfer make financial sense?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A balance transfer makes sense early in your tenure when the new lender offers at least a 2% to 3% lower interest rate and your remaining interest savings comfortably exceed the new processing fee plus your current lender's foreclosure charge."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the EMI on a ₹5,00,000 personal loan at 12% for 3 years?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "On ₹5,00,000 at 12% p.a. for 36 months, the monthly EMI is ₹16,607, total interest payable is ₹97,858, and total repayment is ₹5,97,858."
+        }
+      }
+    ]
+  }
+  </script>
+  <script defer src="js/calculator.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="index.html">
+        <svg class="site-logo-mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#0f766e"></rect>
+          <path d="M21 17h22v5H32.5c2.7 1.3 4.6 3.6 5.2 6.5H43v4.5h-5.2c-.8 5.2-4.8 8.7-10.7 9.4L39.5 50h-7.2L20.5 41.2V37h5.2c4.4 0 7-1.6 7.7-4.5H21V28h12.1c-.9-2.7-3.4-4.2-7.5-4.2H21V17z" fill="#ffffff"></path>
+        </svg>
+        <span>RupeeEMI</span>
+      </a>
+
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="Primary">
+          <button
+            class="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <span>Menu</span>
+          </button>
+
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="home-loan-emi-calculator.html">Home Loan</a></li>
+            <li><a href="car-loan-emi-calculator.html">Car Loan</a></li>
+            <li><a href="personal-loan-emi-calculator.html" aria-current="page">Personal Loan</a></li>
+            <li><a href="guides/index.html">Guides</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="theme-toggle" type="button" aria-label="Toggle color theme">
+          <span class="state-to-dark">
+            <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+            </svg>
+            <span class="theme-toggle-text">Dark</span>
+          </span>
+          <span class="state-to-light">
+            <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <span class="theme-toggle-text">Light</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <span class="page-eyebrow">Unsecured Credit</span>
+      <h1>Personal Loan EMI Calculator</h1>
+      <p class="page-lead">
+        Estimate your monthly personal loan EMI for medical emergencies, weddings, travel, or debt consolidation. Compare tenures from 1 to 5 years and inspect total interest cost clearly.
+      </p>
+      <div class="loan-tabs" role="navigation" aria-label="Loan calculators">
+        <a class="loan-tab" href="index.html">General EMI</a>
+        <a class="loan-tab" href="home-loan-emi-calculator.html">Home Loan</a>
+        <a class="loan-tab" href="car-loan-emi-calculator.html">Car Loan</a>
+        <a class="loan-tab" href="personal-loan-emi-calculator.html" aria-current="page">Personal Loan</a>
+      </div>
+    </section>
+
+    <section
+      id="emi-calculator"
+      class="calculator-grid"
+      aria-label="Personal Loan EMI Calculator"
+      data-default-amount="500000"
+      data-default-rate="12"
+      data-default-tenure="3"
+      data-default-unit="years"
+      data-max-years="7"
+    >
+      <div class="card calc-form-card">
+        <form id="emi-form" class="calc-form" novalidate>
+          <div class="input-group">
+            <div class="input-header">
+              <label for="loan-amount">Personal Loan Amount</label>
+              <div class="input-affix">
+                <span class="affix-symbol" aria-hidden="true">₹</span>
+                <input
+                  id="loan-amount"
+                  name="loanAmount"
+                  class="num-input"
+                  type="number"
+                  inputmode="numeric"
+                  min="1000"
+                  max="1000000000"
+                  step="5000"
+                  value="500000"
+                  aria-describedby="loan-amount-hint loan-amount-error"
+                  required
+                >
+              </div>
+            </div>
+            <input
+              id="loan-amount-slider"
+              class="calc-slider"
+              type="range"
+              min="25000"
+              max="5000000"
+              step="25000"
+              value="500000"
+              aria-label="Personal loan amount slider"
+            >
+            <div class="range-bounds" aria-hidden="true">
+              <span>₹25,000</span>
+              <span>₹50,00,000</span>
+            </div>
+            <span id="loan-amount-hint" class="field-hint">Enter the sanctioned personal loan amount in rupees.</span>
+            <span id="loan-amount-error" class="field-error" role="alert" hidden></span>
+          </div>
+
+          <div class="input-group">
+            <div class="input-header">
+              <label for="interest-rate">Annual Interest Rate</label>
+              <div class="input-affix">
+                <input
+                  id="interest-rate"
+                  name="interestRate"
+                  class="num-input num-input--sm"
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  max="50"
+                  step="0.1"
+                  value="12"
+                  aria-describedby="interest-rate-error"
+                  required
+                >
+                <span class="affix-symbol" aria-hidden="true">% p.a.</span>
+              </div>
+            </div>
+            <input
+              id="interest-rate-slider"
+              class="calc-slider"
+              type="range"
+              min="8"
+              max="28"
+              step="0.25"
+              value="12"
+              aria-label="Personal loan interest rate slider"
+            >
+            <div class="range-bounds" aria-hidden="true">
+              <span>8%</span>
+              <span>28%</span>
+            </div>
+            <span id="interest-rate-error" class="field-error" role="alert" hidden></span>
+          </div>
+
+          <div class="input-group">
+            <div class="input-header">
+              <label for="loan-tenure">Loan Tenure</label>
+              <div class="input-control-row">
+                <div class="input-affix">
+                  <input
+                    id="loan-tenure"
+                    name="loanTenure"
+                    class="num-input num-input--sm"
+                    type="number"
+                    inputmode="decimal"
+                    min="1"
+                    max="600"
+                    step="any"
+                    value="3"
+                    aria-describedby="loan-tenure-error"
+                    required
+                  >
+                </div>
+                <div class="unit-toggle" role="group" aria-label="Tenure unit">
+                  <button type="button" class="unit-btn" data-tenure-unit="years" aria-pressed="true">Years</button>
+                  <button type="button" class="unit-btn" data-tenure-unit="months" aria-pressed="false">Months</button>
+                </div>
+              </div>
+            </div>
+            <input
+              id="loan-tenure-slider"
+              class="calc-slider"
+              type="range"
+              min="1"
+              max="7"
+              step="1"
+              value="3"
+              aria-label="Personal loan tenure slider"
+            >
+            <div class="range-bounds" aria-hidden="true">
+              <span id="tenure-min-label">1 yr</span>
+              <span id="tenure-max-label">7 yrs</span>
+            </div>
+            <span id="loan-tenure-error" class="field-error" role="alert" hidden></span>
+          </div>
+
+          <div class="input-group">
+            <div class="input-header">
+              <label for="prepayment-amount">Extra Monthly Prepayment (Optional)</label>
+              <div class="input-affix">
+                <span class="affix-symbol" aria-hidden="true">₹</span>
+                <input
+                  id="prepayment-amount"
+                  name="prepaymentAmount"
+                  class="num-input"
+                  type="number"
+                  inputmode="numeric"
+                  min="0"
+                  max="10000000"
+                  step="500"
+                  value="0"
+                  aria-describedby="prepayment-hint prepayment-error"
+                >
+              </div>
+            </div>
+            <input
+              id="prepayment-slider"
+              class="calc-slider"
+              type="range"
+              min="0"
+              max="50000"
+              step="500"
+              value="0"
+              aria-label="Extra monthly personal loan prepayment slider"
+            >
+            <div class="range-bounds" aria-hidden="true">
+              <span>₹0</span>
+              <span>₹50,000/mo</span>
+            </div>
+            <span id="prepayment-hint" class="field-hint">Estimate interest saved if you pay extra principal each month.</span>
+            <span id="prepayment-error" class="field-error" role="alert" hidden></span>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Calculate EMI</button>
+            <button type="button" id="reset-btn" class="btn btn-secondary">Reset</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card results-card" aria-label="Personal Loan EMI Results">
+        <div class="emi-highlight">
+          <div class="emi-label">Monthly Personal Loan EMI</div>
+          <div id="result-emi" class="emi-value">₹16,607</div>
+          <div id="result-emi-subtext" class="emi-subtext">Payable for 36 months</div>
+        </div>
+
+        <div id="prepay-banner" class="prepay-banner" hidden>
+          Prepayment impact: You save <strong id="prepay-interest-saved">₹0</strong> in interest and finish <strong id="prepay-months-saved">0 months</strong> early.
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-label">Principal Amount</div>
+            <div id="result-principal" class="metric-value">₹5,00,000</div>
+            <div id="result-principal-pct" class="metric-share">83.6% of total</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Total Interest Payable</div>
+            <div id="result-interest" class="metric-value">₹97,858</div>
+            <div id="result-interest-pct" class="metric-share">16.4% of total</div>
+          </div>
+          <div class="metric-box metric-box--full">
+            <div class="metric-label">Total Payment (Principal + Interest)</div>
+            <div id="result-total" class="metric-value">₹5,97,858</div>
+          </div>
+        </div>
+
+        <div class="chart-section">
+          <div class="donut-wrap">
+            <svg class="donut-svg" viewBox="0 0 160 160" role="img" aria-labelledby="donut-title">
+              <title id="donut-title">Personal loan principal vs interest breakdown chart</title>
+              <circle class="donut-track" cx="80" cy="80" r="58"></circle>
+              <circle id="donut-principal-arc" class="donut-principal" cx="80" cy="80" r="58" stroke-dasharray="304.8 364.42"></circle>
+            </svg>
+            <div class="donut-center">
+              <span class="donut-center-label">Total Outflow</span>
+              <span id="donut-center-val" class="donut-center-val">₹5,97,858</span>
+            </div>
+          </div>
+
+          <ul class="chart-legend">
+            <li class="legend-item">
+              <span class="legend-swatch legend-swatch--principal" aria-hidden="true"></span>
+              <span>Principal: <strong id="legend-principal">83.6%</strong></span>
+            </li>
+            <li class="legend-item">
+              <span class="legend-swatch legend-swatch--interest" aria-hidden="true"></span>
+              <span>Interest: <strong id="legend-interest">16.4%</strong></span>
+            </li>
+          </ul>
+        </div>
+
+        <p id="calc-live-status" class="visually-hidden" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <aside class="ad-slot ad-slot--banner" aria-label="Advertisement">
+      <span class="ad-slot-label">Advertisement</span>
+      <span>AdSense Responsive Banner Placeholder (min-height: 100px)</span>
+    </aside>
+
+    <section class="schedule-section" aria-labelledby="schedule-heading">
+      <div class="schedule-header">
+        <h2 id="schedule-heading">Personal Loan Amortization Schedule</h2>
+        <div class="schedule-tools">
+          <button type="button" id="expand-all-btn" class="btn btn-secondary" aria-expanded="false">Expand all years</button>
+          <button type="button" id="print-btn" class="btn btn-secondary">Print schedule</button>
+          <button type="button" id="csv-btn" class="btn btn-secondary">Download CSV</button>
+        </div>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="schedule-caption" class="table-wrapper">
+        <table class="schedule-table">
+          <caption id="schedule-caption">Personal loan year-wise and month-wise amortization schedule</caption>
+          <thead>
+            <tr>
+              <th scope="col">Year / Month</th>
+              <th scope="col">Opening Balance</th>
+              <th scope="col">Principal Paid</th>
+              <th scope="col">Interest Paid</th>
+              <th scope="col">Closing Balance</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="deferred-content">
+      <article class="card article-card">
+        <div class="prose">
+          <h2>Personal Loan EMI Guide: Credit Score, Fees, DTI &amp; Smart Borrowing</h2>
+          <p>
+            A <strong>Personal Loan</strong> in India is an unsecured credit facility offered by banks, NBFCs, and regulated digital lenders without requiring property, gold, or vehicle collateral. Because approvals are quick and funds can cover medical emergencies, weddings, education gaps, or high-interest credit card consolidation, personal loans carry higher interest rates—typically around <strong>10.50% to 18.00% per annum</strong> for tenures of <strong>1 to 5 years</strong> (approximate; check with your bank, as instant lending apps can charge higher APRs).
+          </p>
+
+          <h3>How CIBIL &amp; Credit Scores Affect Personal Loan Interest Rates</h3>
+          <p>
+            Since no collateral backs a personal loan, lenders rely heavily on your credit bureau score (CIBIL, Experian, Equifax, or CRIF High Mark), employer stability, and income. Even a small shift in rate changes what you pay on a <strong>₹5,00,000 personal loan over 3 years (36 months)</strong>:
+          </p>
+          <div class="info-table-wrap">
+            <table class="info-table">
+              <thead>
+                <tr>
+                  <th scope="col">Typical Credit Profile (Approx.)</th>
+                  <th scope="col">Illustrative Rate</th>
+                  <th scope="col">Monthly EMI</th>
+                  <th scope="col">Total Interest Paid</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Strong (760+ CIBIL, Tier-1 Salary)</td>
+                  <td>11.0% p.a.</td>
+                  <td>₹16,369</td>
+                  <td>₹89,297</td>
+                </tr>
+                <tr>
+                  <td>Good (720–759 CIBIL)</td>
+                  <td>12.0% p.a.</td>
+                  <td>₹16,607</td>
+                  <td>₹97,858</td>
+                </tr>
+                <tr>
+                  <td>Fair (670–719 CIBIL / High Utilization)</td>
+                  <td>16.0% p.a.</td>
+                  <td>₹17,579</td>
+                  <td>₹1,32,827</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Notice how improving your credit score from the 16% slab down to 11% saves <strong>₹43,530</strong> in interest on just a ₹5 lakh loan! Read <a href="guides/how-credit-score-impacts-loan-emi.html">How Credit Score Impacts Loan EMI</a> for practical ways to improve your score before applying.
+          </p>
+
+          <!-- Ad Placeholder 2 -->
+          <aside class="ad-slot ad-slot--incontent" aria-label="Advertisement">
+            <span class="ad-slot-label">Advertisement</span>
+            <span>AdSense In-Content Display Placeholder (min-height: 250px)</span>
+          </aside>
+
+          <h3>Processing Fees, GST &amp; Hidden Charges to Check in Your KFS</h3>
+          <p>
+            Your monthly EMI only reflects principal and interest—it does <em>not</em> show upfront deductions. Under RBI's digital lending framework, regulated banks and NBFCs must hand you a standardized <strong>Key Fact Statement (KFS)</strong> showing the true all-in <strong>Annual Percentage Rate (APR)</strong> before you sign. Watch closely for:
+          </p>
+          <ul>
+            <li><strong>Processing Fee (1%–2.5% + 18% GST):</strong> On a ₹5,00,000 loan, a 2% processing fee plus 18% GST deducts <strong>₹11,800</strong> upfront, meaning you receive ₹4,88,200 in your bank account while repaying EMI on the full ₹5,00,000!</li>
+            <li><strong>Broken-Period / Pre-EMI Interest:</strong> Interest charged for the extra days between loan disbursement and your first scheduled EMI cycle.</li>
+            <li><strong>Lock-in &amp; Foreclosure Penalties:</strong> Most fixed-rate personal loans restrict part-prepayments for 6–12 months and levy a 2%–5% foreclosure fee (+ GST) on the remaining balance.</li>
+            <li><strong>Bundled Credit Insurance:</strong> Some agents quietly include optional loan-protection insurance inside the loan amount; verify that any add-on cover is genuinely voluntary.</li>
+          </ul>
+
+          <h3>Worked Example &amp; Safe Debt-to-Income (DTI) Ratio Limits</h3>
+          <p>
+            Suppose you earn <strong>₹60,000 net per month</strong> and already pay ₹6,000/month toward a bike or consumer EMI. Indian banks compute your <strong>Fixed Obligation to Income Ratio (FOIR)</strong>—also known as Debt-to-Income (DTI)—by dividing all monthly EMIs by net monthly pay. While banks may approve up to 50% FOIR on paper, keeping total EMIs under <strong>35%–40%</strong> (₹21,000–₹24,000/month here) protects your emergency savings.
+          </p>
+          <p>
+            If you borrow <strong>₹5,00,000 at 12% p.a.</strong>:
+          </p>
+          <ul>
+            <li><strong>Over 3 Years (36 months):</strong> Monthly EMI is <strong>₹16,607</strong>, total interest is <strong>₹97,858</strong>, and total payment is <strong>₹5,97,858</strong>. Combined with your existing ₹6,000 EMI, total debt outflow is ₹22,607 (37.7% DTI)—right inside the safe zone.</li>
+            <li><strong>Over 5 Years (60 months):</strong> Monthly EMI drops to <strong>₹11,122</strong>, but total interest climbs to <strong>₹1,67,333</strong> (+₹69,475 extra interest!). Stretch to 5 years only if your monthly cash flow strictly needs the lower EMI.</li>
+          </ul>
+          <p>
+            Explore our <a href="guides/ideal-emi-to-income-ratio.html">Ideal EMI-to-Income Ratio Guide</a> to stress-test your household budget before borrowing.
+          </p>
+
+          <h3>When Does a Personal Loan Balance Transfer Make Sense?</h3>
+          <p>
+            If you originally took a high-rate personal loan (e.g., 16%–19% p.a.) during an urgent need and your CIBIL score or income has since improved, shifting the remaining principal to another bank at 11%–12% can lower your EMI. However, do the math first: a balance transfer only pays off when <strong>more than half of your tenure remains</strong>, the new interest rate is at least <strong>2% to 3% lower</strong>, and total remaining interest saved exceeds the sum of your current lender's foreclosure charge and the new bank's processing fee.
+          </p>
+          <p>
+            For example, if ₹3,50,000 remains across 24 months at 17% p.a., transferring to 11.5% p.a. trims monthly interest meaningfully, whereas transferring with only 6 months left rarely recovers a 3% foreclosure fee plus a ₹5,000 processing charge.
+          </p>
+
+          <h3>Smart Lower-Cost Alternatives Before Taking an Unsecured Loan</h3>
+          <p>
+            Before finalizing a 13%–18% personal loan, check whether you hold existing assets that can unlock cheaper credit: a <strong>loan against Fixed Deposit</strong> (often priced just 1%–2% above your FD rate), a <strong>top-up on an existing home loan</strong> (near housing-loan rates), or a <strong>gold loan</strong> for short-term liquidity. Reserved strictly for genuine emergencies or consolidating 36%–42% APR credit card debt, a well-sized personal loan keeps your finances stable without long-term drag.
+          </p>
+
+          <section aria-labelledby="faq-heading">
+            <h2 id="faq-heading">Personal Loan EMI FAQs</h2>
+            <div class="faq-list">
+              <details class="faq-item">
+                <summary>How does my CIBIL score affect my personal loan interest rate in India?</summary>
+                <div class="faq-answer">
+                  <p>Because personal loans have no collateral, banks rely heavily on credit scores. A 750+ CIBIL score often earns rates near 10.5%–12.5% p.a., whereas scores below 700 can face 15%–20%+ p.a. (approximate; check with your bank).</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>What hidden fees or charges apply to personal loans besides the EMI?</summary>
+                <div class="faq-answer">
+                  <p>Look out for 1%–2.5% processing fees (+ 18% GST), stamp duty, broken-period interest, optional insurance add-ons, and 2%–5% foreclosure penalties. Always review the bank's Key Fact Statement (KFS) for the full APR.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>What is a safe Debt-to-Income (DTI) ratio for taking a personal loan?</summary>
+                <div class="faq-answer">
+                  <p>Keep all combined monthly EMIs under 35% to 40% of your net take-home income so rent, groceries, insurance, and savings stay intact.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>When does a personal loan balance transfer make financial sense?</summary>
+                <div class="faq-answer">
+                  <p>It usually makes sense early in your tenure when you can cut your interest rate by 2%–3% or more, and total interest saved beats your old bank's foreclosure fee plus the new processing fee.</p>
+                </div>
+              </details>
+              <details class="faq-item">
+                <summary>What is the EMI on a ₹5,00,000 personal loan at 12% for 3 years?</summary>
+                <div class="faq-answer">
+                  <p>The monthly EMI is ₹16,607 across 36 months, with ₹97,858 in total interest and ₹5,97,858 in total repayment.</p>
+                </div>
+              </details>
+            </div>
+          </section>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-heading">RupeeEMI</p>
+        <p>Fast, transparent loan planning tools and financial guides built for Indian borrowers. All calculations run privately in your browser.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Calculators</p>
+        <ul class="footer-links">
+          <li><a href="index.html">EMI Calculator</a></li>
+          <li><a href="home-loan-emi-calculator.html">Home Loan EMI Calculator</a></li>
+          <li><a href="car-loan-emi-calculator.html">Car Loan EMI Calculator</a></li>
+          <li><a href="personal-loan-emi-calculator.html">Personal Loan EMI Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Financial Guides</p>
+        <ul class="footer-links">
+          <li><a href="guides/index.html">All Guides Hub</a></li>
+          <li><a href="guides/how-credit-score-impacts-loan-emi.html">Credit Score Impact</a></li>
+          <li><a href="guides/ideal-emi-to-income-ratio.html">EMI-to-Income Ratio</a></li>
+          <li><a href="guides/reducing-balance-vs-flat-interest-rate.html">Reducing vs Flat Rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Trust &amp; Legal</p>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms &amp; Disclaimer</a></li>
+          <li><a href="sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">
+      <strong>Financial Disclaimer:</strong> All EMI figures, amortization tables, and guides on RupeeEMI are for educational and informational estimates only and do not constitute financial advice or loan offers. Actual bank EMIs may vary due to processing fees, rounding conventions, or lender policies.
+    </p>
+    <div class="footer-bottom">
+      <span>&copy; 2026 RupeeEMI. All calculations run locally in your browser.</span>
+      <span>Built by <a href="about.html">Deepak kumar</a></span>
+    </div>
+  </footer>
+</body>
+</html>

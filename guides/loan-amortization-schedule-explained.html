@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") ?? "light dark";
+    } catch (e) {}
+  </script>
+  <title>Loan Amortization Schedule Explained: Monthly Principal vs Interest | RupeeEMI Guides</title>
+  <meta name="description" content="Learn how a loan amortization schedule works in India. Understand opening balance, principal paid, interest paid, closing balance, the crossover point, and how to use CSV schedules.">
+  <link rel="canonical" href="https://yourdomain.com/guides/loan-amortization-schedule-explained.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="RupeeEMI">
+  <meta property="og:title" content="Loan Amortization Schedule Explained">
+  <meta property="og:description" content="See how your monthly EMI shifts from interest-heavy to principal-heavy across a loan's lifecycle with verified Indian Rupee tables.">
+  <meta property="og:url" content="https://yourdomain.com/guides/loan-amortization-schedule-explained.html">
+  <link rel="stylesheet" href="../css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Loan Amortization Schedule Explained",
+    "author": { "@type": "Person", "name": "Deepak kumar" },
+    "publisher": { "@type": "Organization", "name": "RupeeEMI" },
+    "datePublished": "2026-12-03",
+    "dateModified": "2026-12-03",
+    "mainEntityOfPage": "https://yourdomain.com/guides/loan-amortization-schedule-explained.html"
+  }
+  </script>
+  <script defer src="../js/main.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="../index.html">
+        <svg class="site-logo-mark" viewBox="0 0 64 64" width="32" height="32" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#0f766e"></rect>
+          <path d="M21 17h22v5H32.5c2.7 1.3 4.6 3.6 5.2 6.5H43v4.5h-5.2c-.8 5.2-4.8 8.7-10.7 9.4L39.5 50h-7.2L20.5 41.2V37h5.2c4.4 0 7-1.6 7.7-4.5H21V28h12.1c-.9-2.7-3.4-4.2-7.5-4.2H21V17z" fill="#ffffff"></path>
+        </svg>
+        <span>RupeeEMI</span>
+      </a>
+
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="Primary">
+          <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <span>Menu</span>
+          </button>
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../home-loan-emi-calculator.html">Home Loan</a></li>
+            <li><a href="../car-loan-emi-calculator.html">Car Loan</a></li>
+            <li><a href="../personal-loan-emi-calculator.html">Personal Loan</a></li>
+            <li><a href="index.html" aria-current="page">Guides</a></li>
+            <li><a href="../about.html">About</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </nav>
+
+        <button class="theme-toggle" type="button" aria-label="Toggle color theme">
+          <span class="state-to-dark">
+            <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"></path>
+            </svg>
+            <span class="theme-toggle-text">Dark</span>
+          </span>
+          <span class="state-to-light">
+            <svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <span class="theme-toggle-text">Light</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="index.html">Guides</a></li>
+        <li aria-current="page">Amortization Explained</li>
+      </ol>
+    </nav>
+
+    <section class="page-hero">
+      <span class="page-eyebrow">Amortization Basics</span>
+      <h1>Loan Amortization Schedule Explained: Reading Every Column</h1>
+      <p class="page-lead">
+        Ever wondered why your home loan balance barely seems to move during the first 3 years? An amortization schedule reveals exactly where every rupee goes.
+      </p>
+    </section>
+
+    <article class="card">
+      <div class="prose">
+        <h2>What Is Loan Amortization?</h2>
+        <p>
+          <strong>Amortization</strong> simply means paying off a debt gradually through equal periodic instalments until the balance hits zero. An <strong>amortization schedule</strong> is the month-by-month (and year-by-year) ledger showing how each fixed EMI splits between interest charges and principal repayment.
+        </p>
+        <p>
+          Every calculator on RupeeEMI builds a complete interactive amortization table right below the results card. Clicking any Year row expands all 12 monthly entries, and you can print or export the entire schedule as a spreadsheet-ready CSV file.
+        </p>
+
+        <h2>What Each Column in the Schedule Means</h2>
+        <ol>
+          <li><strong>Opening Balance:</strong> The remaining unpaid loan principal at the start of that month or year. In Month 1, this equals 100% of your borrowed loan amount.</li>
+          <li><strong>Principal Paid:</strong> The portion of your EMI (plus any extra monthly prepayment) that permanently reduces your loan debt.</li>
+          <li><strong>Interest Paid:</strong> Computed every single month as <code>Opening Balance &times; (Annual Rate / 12 / 100)</code>. This is the bank's revenue for lending you that balance for 30 days.</li>
+          <li><strong>Closing Balance:</strong> Calculated as <code>Opening Balance &minus; Principal Paid</code>. This number automatically becomes next month's Opening Balance until it reaches ₹0 on the final instalment.</li>
+        </ol>
+
+        <h2>Worked Example: Tracking a ₹10,00,000 Loan Over 20 Years</h2>
+        <p>
+          Take a <strong>₹10,00,000</strong> loan at <strong>8.5% p.a.</strong> for <strong>20 years (240 months)</strong>, which has a constant monthly EMI of <strong>₹8,678</strong> (annual outflow of ₹1,04,139). Let us watch how the internal split shifts across Years 1, 10, and 20:
+        </p>
+        <div class="info-table-wrap">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th scope="col">Year</th>
+                <th scope="col">Opening Balance</th>
+                <th scope="col">Principal Paid</th>
+                <th scope="col">Interest Paid</th>
+                <th scope="col">Closing Balance</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Year 1</td>
+                <td>₹10,00,000</td>
+                <td>₹19,902 (19.1%)</td>
+                <td>₹84,236 (80.9%)</td>
+                <td>₹9,80,098</td>
+              </tr>
+              <tr>
+                <td>Year 10</td>
+                <td>₹7,42,593</td>
+                <td>₹42,655 (41.0%)</td>
+                <td>₹61,484 (59.0%)</td>
+                <td>₹6,99,938</td>
+              </tr>
+              <tr>
+                <td>Year 20</td>
+                <td>₹99,498</td>
+                <td>₹99,498 (95.5%)</td>
+                <td>₹4,640 (4.5%)</td>
+                <td>₹0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Look at Year 1: you paid ₹1,04,139 out of pocket, yet your debt fell by only <strong>₹19,902</strong>! Why? Because in Month 1 alone, <code>10,00,000 &times; (8.5 / 1200) = ₹7,083</code> went toward interest, leaving only ₹1,595 to reduce principal.
+        </p>
+
+        <h2>The "Crossover Point" in Your Loan Lifecycle</h2>
+        <p>
+          Every long-term loan has a turning point—called the <strong>crossover point</strong>—where the principal share of your monthly EMI finally overtakes the interest share. On our 20-year loan at 8.5%, that crossover happens around <strong>Year 12 to Year 13</strong> (roughly 60% of the way through the tenure!). Once you pass the crossover point, your Closing Balance plunges faster every single month.
+        </p>
+
+        <h2>4 Smart Ways to Use Your Amortization Schedule</h2>
+        <ul>
+          <li><strong>Verify Bank Interest Certificates for Taxes:</strong> At the end of every financial year, compare your bank's annual interest certificate (used for Section 24(b) and 80C housing tax claims) against the yearly Principal Paid and Interest Paid columns.</li>
+          <li><strong>Time Your Prepayments Strategically:</strong> Because Years 1 through 7 carry the highest interest share, directing bonuses or extra monthly savings into principal before the crossover point saves far more money than prepaying late. See <a href="how-prepayment-reduces-home-loan-emi.html">How Prepayment Reduces Home Loan EMI</a>.</li>
+          <li><strong>Decide on Refinancing / Balance Transfers:</strong> If you are already in Year 16 of a 20-year loan, only ₹4,640–₹33,000 of annual interest remains. Switching banks late in a loan rarely covers processing and legal charges, whereas refinancing in Year 2 can save lakhs.</li>
+          <li><strong>Export CSV for Personal Spreadsheets:</strong> Click <em>Download CSV</em> below any calculator on RupeeEMI to open the full 240-month table in Excel or Google Sheets and track actual vs. planned prepayments.</li>
+        </ul>
+
+        <h2>Why Your Bank's First-Month Statement Can Differ Slightly</h2>
+        <p>
+          When you compare our amortization table with your lender's official repayment schedule, you may occasionally notice a small ₹100–₹2,000 variance in Month 1. Two completely normal banking practices explain this:
+        </p>
+        <p>
+          First, <strong>broken-period interest</strong> (also called pre-EMI interest): if your bank disburses the loan on the 18th of a month while your regular EMI cycle runs on the 5th of each month, the bank charges simple daily interest for those 18 interim days before Month 1 begins. Second, <strong>rounding and 365-day vs. 360-day conventions</strong>: while standard EMI math divides the annual rate by 12 equal months, some lenders compute daily interest on actual calendar days in February vs. March. Even with those minor operational differences, our amortization schedule accurately maps your entire principal-vs-interest trajectory from Day 1 to loan closure.
+        </p>
+
+        <h2>How Extra Monthly Prepayments Reshape the Schedule</h2>
+        <p>
+          When you enter an extra monthly prepayment into any calculator on RupeeEMI, watch how the Closing Balance column reacts in the Year-by-Year table. Every additional rupee paid each month subtracts directly from that month's Closing Balance, which reduces next month's Opening Balance and shrinks Interest Paid permanently. Over 10 to 20 years, that compounding snowball compresses the entire amortization table—often cutting 4 to 8 years off the bottom of the schedule without changing your contractual bank EMI.
+        </p>
+        <p>
+          Try comparing Month 1, Month 60, and Month 120 side by side after toggling an extra ₹5,000 prepayment: seeing the Closing Balance drop year after year turns an intimidating multi-decade debt into a clear, trackable finish line.
+        </p>
+
+        <div class="guide-cta-box">
+          <p>Generate and download your custom year-wise &amp; month-wise schedule:</p>
+          <a class="btn btn-primary" href="../index.html">Open EMI Schedule Generator</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-heading">RupeeEMI</p>
+        <p>Fast, transparent loan planning tools and financial guides built for Indian borrowers. All calculations run privately in your browser.</p>
+      </div>
+      <div>
+        <p class="footer-heading">Calculators</p>
+        <ul class="footer-links">
+          <li><a href="../index.html">EMI Calculator</a></li>
+          <li><a href="../home-loan-emi-calculator.html">Home Loan EMI Calculator</a></li>
+          <li><a href="../car-loan-emi-calculator.html">Car Loan EMI Calculator</a></li>
+          <li><a href="../personal-loan-emi-calculator.html">Personal Loan EMI Calculator</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Financial Guides</p>
+        <ul class="footer-links">
+          <li><a href="index.html">All Guides Hub</a></li>
+          <li><a href="loan-amortization-schedule-explained.html">Amortization Explained</a></li>
+          <li><a href="how-prepayment-reduces-home-loan-emi.html">Home Loan Prepayment</a></li>
+          <li><a href="fixed-vs-floating-interest-rate.html">Fixed vs Floating Rate</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-heading">Trust &amp; Legal</p>
+        <ul class="footer-links">
+          <li><a href="../about.html">About</a></li>
+          <li><a href="../contact.html">Contact</a></li>
+          <li><a href="../privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="../terms.html">Terms &amp; Disclaimer</a></li>
+          <li><a href="../sitemap.xml">Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-disclaimer">
+      <strong>Financial Disclaimer:</strong> All EMI figures, amortization tables, and guides on RupeeEMI are for educational and informational estimates only and do not constitute financial advice or loan offers. Actual bank EMIs may vary due to processing fees, rounding conventions, or lender policies.
+    </p>
+    <div class="footer-bottom">
+      <span>&copy; 2026 RupeeEMI. All calculations run locally in your browser.</span>
+      <span>Built by <a href="../about.html">Deepak kumar</a></span>
+    </div>
+  </footer>
+</body>
+</html>
