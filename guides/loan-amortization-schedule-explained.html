@@ -10,14 +10,14 @@
         localStorage.getItem("color-scheme") ?? "light dark";
     } catch (e) {}
   </script>
-  <title>Loan Amortization Schedule Explained: Monthly Principal vs Interest | RupeeEMI Guides</title>
-  <meta name="description" content="Learn how a loan amortization schedule works in India. Understand opening balance, principal paid, interest paid, closing balance, the crossover point, and how to use CSV schedules.">
+  <title>Loan Amortization Schedule Explained in India | RupeeEMI</title>
+  <meta name="description" content="Understand how monthly EMIs split between principal and interest over time, find your loan crossover point, and export schedules to CSV or print.">
   <link rel="canonical" href="https://deeepak99.github.io/emi-calculator/guides/loan-amortization-schedule-explained.html">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="RupeeEMI">
-  <meta property="og:title" content="Loan Amortization Schedule Explained">
-  <meta property="og:description" content="See how your monthly EMI shifts from interest-heavy to principal-heavy across a loan's lifecycle with verified Indian Rupee tables.">
+  <meta property="og:title" content="Loan Amortization Schedule Explained in India | RupeeEMI">
+  <meta property="og:description" content="Understand how monthly EMIs split between principal and interest over time, find your loan crossover point, and export schedules to CSV or print.">
   <meta property="og:url" content="https://deeepak99.github.io/emi-calculator/guides/loan-amortization-schedule-explained.html">
   <link rel="stylesheet" href="../css/style.css">
   <script type="application/ld+json">
@@ -28,8 +28,40 @@
     "author": { "@type": "Person", "name": "Deepak kumar" },
     "publisher": { "@type": "Organization", "name": "RupeeEMI" },
     "datePublished": "2026-12-03",
-    "dateModified": "2026-12-03",
+    "dateModified": "2026-12-04",
     "mainEntityOfPage": "https://deeepak99.github.io/emi-calculator/guides/loan-amortization-schedule-explained.html"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Why is interest higher than principal in Year 1 of an amortization schedule?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Monthly interest is calculated on the full remaining loan balance. In Year 1, the balance is near 100%, so most of each EMI covers interest before principal repayment accelerates later."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the crossover point in loan amortization?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The crossover point is the month when the principal share of your EMI permanently exceeds the interest share—typically around 60% of the way through a 20-year loan."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why can my bank's Month 1 statement differ slightly from an online schedule?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Banks often add broken-period (pre-EMI) daily interest between your disbursement date and first EMI cycle date, or round monthly figures slightly differently."
+        }
+      }
+    ]
   }
   </script>
   <script defer src="../js/main.js"></script>
@@ -201,6 +233,30 @@
         <p>
           Try comparing Month 1, Month 60, and Month 120 side by side after toggling an extra ₹5,000 prepayment: seeing the Closing Balance drop year after year turns an intimidating multi-decade debt into a clear, trackable finish line.
         </p>
+
+        <section aria-labelledby="guide-faq-heading">
+          <h2 id="guide-faq-heading">Amortization Schedule FAQs</h2>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Why is interest higher than principal in Year 1 of an amortization schedule?</summary>
+              <div class="faq-answer">
+                <p>Monthly interest is calculated on the full remaining loan balance. In Year 1, the balance is near 100%, so most of each EMI covers interest before principal repayment accelerates later.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>What is the crossover point in loan amortization?</summary>
+              <div class="faq-answer">
+                <p>The crossover point is the month when the principal share of your EMI permanently exceeds the interest share—typically around 60% of the way through a 20-year loan.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Why can my bank's Month 1 statement differ slightly from an online schedule?</summary>
+              <div class="faq-answer">
+                <p>Banks often add broken-period (pre-EMI) daily interest between your disbursement date and first EMI cycle date, or round monthly figures slightly differently.</p>
+              </div>
+            </details>
+          </div>
+        </section>
 
         <div class="guide-cta-box">
           <p>Generate and download your custom year-wise &amp; month-wise schedule:</p>
