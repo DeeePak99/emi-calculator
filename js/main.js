@@ -222,13 +222,20 @@
 
     function syncSliderFill(slider, value, valueText) {
       if (!slider) return;
-      const min = Number(slider.min) || 0;
-      const max = Number(slider.max) || 100;
-      const clamped = Math.min(max, Math.max(min, Number.isFinite(value) ? value : min));
+      const min = Number(slider.min);
+      const max = Number(slider.max);
+      const safeMin = Number.isFinite(min) ? min : 0;
+      const safeMax = Number.isFinite(max) ? max : 100;
+      const clamped = Math.min(
+        safeMax,
+        Math.max(safeMin, Number.isFinite(value) ? value : safeMin)
+      );
       slider.value = String(clamped);
-      slider.style.setProperty("--attr-min", String(min));
-      slider.style.setProperty("--attr-max", String(max));
-      slider.style.setProperty("--control-value", String(clamped));
+      const synced = Number(slider.value);
+      const displayValue = Number.isFinite(synced) ? synced : clamped;
+      slider.style.setProperty("--attr-min", String(safeMin));
+      slider.style.setProperty("--attr-max", String(safeMax));
+      slider.style.setProperty("--control-value", String(displayValue));
       if (valueText) {
         slider.setAttribute("aria-valuetext", valueText);
       }
@@ -251,13 +258,17 @@
 
     function updateTenureBounds() {
       if (currentUnit === "years") {
-        tenureSlider.min = "1";
+        tenureInput.min = "0.1";
+        tenureInput.max = String(LIMITS.maxMonths / 12);
+        tenureSlider.min = "0.5";
         tenureSlider.max = String(defaults.maxYears);
-        tenureSlider.step = "1";
-        if (tenureMinLabel) tenureMinLabel.textContent = "1 yr";
+        tenureSlider.step = "0.5";
+        if (tenureMinLabel) tenureMinLabel.textContent = "0.5 yr";
         if (tenureMaxLabel) tenureMaxLabel.textContent = `${defaults.maxYears} yrs`;
       } else {
         const maxM = defaults.maxYears * 12;
+        tenureInput.min = String(LIMITS.minMonths);
+        tenureInput.max = String(LIMITS.maxMonths);
         tenureSlider.min = "1";
         tenureSlider.max = String(maxM);
         tenureSlider.step = "1";
@@ -323,10 +334,11 @@
           currentUnit === "years"
             ? `${LIMITS.maxMonths / 12} years`
             : `${LIMITS.maxMonths} months`;
+        const minDisplay = currentUnit === "years" ? "0.1 years (1 month)" : "1 month";
         setFieldError(
           tenureInput,
           tenureError,
-          `Tenure must be between 1 ${currentUnit === "years" ? "year" : "month"} and ${maxDisplay}.`
+          `Tenure must be between ${minDisplay} and ${maxDisplay}.`
         );
         valid = false;
       } else {
@@ -518,22 +530,21 @@
     }
 
     // Bind Input <-> Slider syncing
-    function bindPair(numberEl, sliderEl, formatter) {
+    function bindPair(numberEl, sliderEl) {
       numberEl.addEventListener("input", () => {
         updateCalculation(false);
       });
 
       sliderEl.addEventListener("input", () => {
         numberEl.value = sliderEl.value;
-        syncSliderFill(sliderEl, Number(sliderEl.value), formatter(Number(sliderEl.value)));
         updateCalculation(false);
       });
     }
 
-    bindPair(amountInput, amountSlider, (v) => formatINR(v));
-    bindPair(rateInput, rateSlider, (v) => `${v}%`);
-    bindPair(tenureInput, tenureSlider, (v) => `${v} ${currentUnit}`);
-    bindPair(prepayInput, prepaySlider, (v) => formatINR(v));
+    bindPair(amountInput, amountSlider);
+    bindPair(rateInput, rateSlider);
+    bindPair(tenureInput, tenureSlider);
+    bindPair(prepayInput, prepaySlider);
 
     // Tenure Unit Toggle (Years <-> Months)
     for (const btn of unitButtons) {
@@ -547,7 +558,7 @@
           if (nextUnit === "months") {
             converted = Math.max(1, Math.round(currentVal * 12));
           } else {
-            converted = Math.max(1, Number((currentVal / 12).toFixed(1)));
+            converted = Math.max(0.1, Number((currentVal / 12).toFixed(2)));
           }
         } else {
           converted = nextUnit === "years" ? 1 : 12;

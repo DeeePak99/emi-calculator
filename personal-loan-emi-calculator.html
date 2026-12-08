@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P5ZJS3BM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
@@ -282,7 +288,7 @@
                     class="num-input num-input--sm"
                     type="number"
                     inputmode="decimal"
-                    min="1"
+                    min="0.1"
                     max="600"
                     step="any"
                     value="3"
@@ -300,14 +306,14 @@
               id="loan-tenure-slider"
               class="calc-slider"
               type="range"
-              min="1"
+              min="0.5"
               max="7"
-              step="1"
+              step="0.5"
               value="3"
               aria-label="Personal loan tenure slider"
             >
             <div class="range-bounds" aria-hidden="true">
-              <span id="tenure-min-label">1 yr</span>
+              <span id="tenure-min-label">0.5 yr</span>
               <span id="tenure-max-label">7 yrs</span>
             </div>
             <span id="loan-tenure-error" class="field-error" role="alert" hidden></span>
@@ -414,10 +420,7 @@
       </div>
     </section>
 
-    <aside class="ad-slot ad-slot--banner" aria-label="Advertisement">
-      <span class="ad-slot-label">Advertisement</span>
-      <span>AdSense Responsive Banner Placeholder (min-height: 100px)</span>
-    </aside>
+    <aside class="ad-slot ad-slot--banner" aria-label="Advertisement"></aside>
 
     <section class="schedule-section" aria-labelledby="schedule-heading">
       <div class="schedule-header">
@@ -494,11 +497,8 @@
             Notice how improving your credit score from the 16% slab down to 11% saves <strong>₹43,530</strong> in interest on just a ₹5 lakh loan! Read <a href="guides/how-credit-score-impacts-loan-emi.html">How Credit Score Impacts Loan EMI</a> for practical ways to improve your score before applying.
           </p>
 
-          <!-- Ad Placeholder 2 -->
-          <aside class="ad-slot ad-slot--incontent" aria-label="Advertisement">
-            <span class="ad-slot-label">Advertisement</span>
-            <span>AdSense In-Content Display Placeholder (min-height: 250px)</span>
-          </aside>
+          <!-- Ad Slot: In-Content -->
+          <aside class="ad-slot ad-slot--incontent" aria-label="Advertisement"></aside>
 
           <h3>Processing Fees, GST &amp; Hidden Charges to Check in Your KFS</h3>
           <p>

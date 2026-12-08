@@ -1,6 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P5ZJS3BM"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
@@ -283,7 +289,7 @@
                     class="num-input num-input--sm"
                     type="number"
                     inputmode="decimal"
-                    min="1"
+                    min="0.1"
                     max="600"
                     step="any"
                     value="20"
@@ -301,14 +307,14 @@
               id="loan-tenure-slider"
               class="calc-slider"
               type="range"
-              min="1"
+              min="0.5"
               max="30"
-              step="1"
+              step="0.5"
               value="20"
               aria-label="Loan tenure slider"
             >
             <div class="range-bounds" aria-hidden="true">
-              <span id="tenure-min-label">1 yr</span>
+              <span id="tenure-min-label">0.5 yr</span>
               <span id="tenure-max-label">30 yrs</span>
             </div>
             <span id="loan-tenure-error" class="field-error" role="alert" hidden></span>
@@ -415,10 +421,7 @@
       </div>
     </section>
 
-    <aside class="ad-slot ad-slot--banner" aria-label="Advertisement">
-      <span class="ad-slot-label">Advertisement</span>
-      <span>AdSense Responsive Banner Placeholder (min-height: 100px)</span>
-    </aside>
+    <aside class="ad-slot ad-slot--banner" aria-label="Advertisement"></aside>
 
     <section class="schedule-section" aria-labelledby="schedule-heading">
       <div class="schedule-header">
@@ -532,11 +535,8 @@
             During Year 1, roughly <strong>81% of your payments</strong> go solely toward interest while only ₹19,902 chips away at the principal. By Year 10, principal repayment more than doubles to ₹42,655. In Year 20, nearly 96% of every rupee paid goes toward closing out the loan. This front-loaded interest curve is why even small prepayments made in Years 1–5 save dramatically more money than prepayments made in Year 15. Read our detailed breakdown in <a href="guides/loan-amortization-schedule-explained.html">Loan Amortization Schedule Explained</a>.
           </p>
 
-          <!-- Ad Placeholder 2: In-Content -->
-          <aside class="ad-slot ad-slot--incontent" aria-label="Advertisement">
-            <span class="ad-slot-label">Advertisement</span>
-            <span>AdSense In-Content Display Placeholder (min-height: 250px)</span>
-          </aside>
+          <!-- Ad Slot: In-Content -->
+          <aside class="ad-slot ad-slot--incontent" aria-label="Advertisement"></aside>
 
           <h3>Comparing Typical Indian Loan Types</h3>
           <p>
